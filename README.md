@@ -35,18 +35,18 @@ This project uses **UV** for Python package management.
 
 ## Output
 
-All output goes to `output/`:
+All output goes to `output/`. The canonical layout (source name → output directory → file names) is defined in [`pustaka/config.py`](pustaka/config.py) and enforced by `tests/test_pustaka_config.py`.
 
 ```
 output/
-├── books.json / books.csv              # Langka Logos
+├── books.json / books.csv              # Langka Logos (root by default)
 ├── langka_logos/
 ├── masasilam/
 ├── kabe/
 ├── kemendikdasmen/
 ├── archipelago_aaa/
-├── api_kartini/
-└── repositori/
+├── api_kartini/                        # api_kartini.json / api_kartini.csv
+└── pussinbed/
 ```
 
 ## Quick Start
@@ -183,12 +183,12 @@ Use this when you want all `/file/d/<id>/edit` documents linked from Api Kartini
 
 ```bash
 # Download all files listed in output/api_kartini.json and embed PDF metadata (Info + XMP)
-python3 scrape_kartini_drive.py --source-json output/api_kartini.json --out-dir output/api_kartini_files
+python3 scrape_kartini_drive.py --source-json output/api_kartini.json --out-dir output/api_kartini
 
 # If files already exist, only (re)embed metadata from manifest
-python3 scrape_kartini_drive.py --embed-metadata-only --out-dir output/api_kartini_files
+python3 scrape_kartini_drive.py --embed-metadata-only --out-dir output/api_kartini
 # Disable download pass explicitly
-python3 scrape_kartini_drive.py --no-download-files --out-dir output/api_kartini_files
+python3 scrape_kartini_drive.py --no-download-files --out-dir output/api_kartini
 ```
 
 Notes:
@@ -199,11 +199,11 @@ Notes:
 ### Verify embedded metadata (pre Calibre-Web import)
 
 ```bash
-python3 verify_pdf_metadata.py --dir output/api_kartini_files
+python3 verify_pdf_metadata.py --dir output/api_kartini
 ```
 
 Writes:
-- `output/api_kartini_files/metadata_audit.json`
-- `output/api_kartini_files/metadata_audit.csv`
+- `output/api_kartini/metadata_audit.json`
+- `output/api_kartini/metadata_audit.csv`
 
 Required for `ok` status in the audit: PDF Info `Title`, `Author`, `Company` (publisher), and XMP presence.
