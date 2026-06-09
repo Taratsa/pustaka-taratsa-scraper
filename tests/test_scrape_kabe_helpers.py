@@ -1,0 +1,192 @@
+"""Unit tests for the pure helpers defined in scrape_kabe.py.
+
+These cover HTML/JSON-LD parsing, the slugifier, the PDF-subject builder, and
+the keyword joiner. The kabe slugify has max_len=100 by default; everything
+else is identical to the scrape_books version, but is covered independently
+so the next refactor can verify both call-sites end up using the shared
+implementation.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from scrape_kabe import (
+    _book_from_json_ld,
+    _discover_work_paths,
+    _first_pdf_path,
+    _keywords_from_tags,
+    _parse_json_ld_blocks,
+    _pdf_subject,
+    _slugify,
+)
+
+# ----- _slugify --------------------------------------------------------------
+
+
+def test_slugify_default_max_len_is_100() -> None:
+    s = "a" * 250
+    out = _slugify(s)
+    assert len(out) == 100
+    assert "-" not in out
+
+
+def test_slugify_explicit_max_len() -> None:
+    out = _slugify("Hello World", max_len=5)
+    assert out == "hello"
+
+
+# ----- _discover_work_paths --------------------------------------------------
+
+
+def test_discover_work_paths_finds_and_dedupes() -> None:
+    html = """
+    <a href="/works/abc-1">1</a>
+    <a href="/works/abc-1">dup</a>
+    <a href="/works/abc-2">2</a>
+    <a href="/works/UPPER-3">3</a>
+    <a href="/other/foo">ignored</a>
+    """
+    assert _discover_work_paths(html) == [
+        "/works/UPPER-3",
+        "/works/abc-1",
+        "/works/abc-2",
+    ]
+
+
+def test_discover_work_paths_empty() -> None:
+    assert _discover_work_paths("") == []
+    assert _discover_work_paths("<p>no links here</p>") == []
+
+
+# ----- _parse_json_ld_blocks -------------------------------------------------
+
+
+def test_parse_json_ld_blocks_single_object() -> None:
+    html = """
+    <script type="application/ld+json">
+      {"@type": "Book", "name": "Foo"}
+    </script>
+    """
+    blocks = _parse_json_ld_blocks(html)
+    assert len(blocks) == 1
+    assert blocks[0]["@type"] == "Book"
+
+
+def test_parse_json_ld_blocks_list_object() -> None:
+    html = """
+    <script type="application/ld+json">
+      [{"@type": "Book", "name": "A"}, {"@type": "Person", "name": "B"}]
+    </script>
+    """
+    blocks = _parse_json_ld_blocks(html)
+    assert len(blocks) == 2
+
+
+def test_parse_json_ld_blocks_ignores_malformed_json() -> None:
+    html = """
+    <script type="application/ld+json">not json</script>
+    <script type="application/ld+json">{"@type": "Book"}</script>
+    """
+    blocks = _parse_json_ld_blocks(html)
+    assert blocks == [{"@type": "Book"}]
+
+
+def test_parse_json_ld_blocks_skips_empty_scripts() -> None:
+    html = '<script type="application/ld+json">   </script>'
+    assert _parse_json_ld_blocks(html) == []
+
+
+# ----- _book_from_json_ld ----------------------------------------------------
+
+
+def test_book_from_json_ld_picks_book_type_with_person_author() -> None:
+    items = [
+        {
+            "@type": "Book",
+            "name": "T",
+            "author": {"@type": "Person", "name": "Alice"},
+            "datePublished": "1999",
+            "description": "d",
+            "image": "img.png",
+        }
+    ]
+    assert _book_from_json_ld(items) == {
+        "title": "T",
+        "author": "Alice",
+        "year": "1999",
+        "description": "d",
+        "image": "img.png",
+    }
+
+
+def test_book_from_json_ld_handles_list_of_authors() -> None:
+    items = [
+        {
+            "@type": "Book",
+            "name": "T",
+            "author": [{"name": "Alice"}, {"name": "Bob"}],
+        }
+    ]
+    assert _book_from_json_ld(items)["author"] == "Alice & Bob"
+
+
+def test_book_from_json_ld_ignores_non_book_items() -> None:
+    items = [{"@type": "Person", "name": "Alice"}]
+    assert _book_from_json_ld(items) is None
+
+
+def test_book_from_json_ld_first_book_wins() -> None:
+    items = [
+        {"@type": "Person", "name": "A"},
+        {"@type": "Book", "name": "Real"},
+        {"@type": "Book", "name": "Second"},
+    ]
+    assert _book_from_json_ld(items)["title"] == "Real"
+
+
+# ----- _first_pdf_path -------------------------------------------------------
+
+
+def test_first_pdf_path_finds_link() -> None:
+    html = '<a href="/api/documents/file/Some%20Book-1.pdf">x</a>'
+    assert _first_pdf_path(html) == "/api/documents/file/Some%20Book-1.pdf"
+
+
+def test_first_pdf_path_case_insensitive_extension() -> None:
+    html = '<a href="/api/documents/file/Some%20Book-1.PDF">x</a>'
+    assert _first_pdf_path(html) == "/api/documents/file/Some%20Book-1.PDF"
+
+
+def test_first_pdf_path_returns_none_when_absent() -> None:
+    assert _first_pdf_path("<p>no pdf here</p>") is None
+
+
+# ----- _pdf_subject + _keywords_from_tags -------------------------------------
+
+
+def test_pdf_subject_prefers_description() -> None:
+    assert _pdf_subject({"description": "great book", "year": "1999"}) == "great book"
+
+
+def test_pdf_subject_falls_back_to_year() -> None:
+    assert (
+        _pdf_subject({"description": "", "year": "1999"})
+        == "Kacabenggala Editions · 1999"
+    )
+
+
+def test_pdf_subject_default_when_neither() -> None:
+    assert _pdf_subject({}) == "Kacabenggala Editions"
+
+
+def test_keywords_from_tags_joins_with_comma_space() -> None:
+    assert _keywords_from_tags(["a", "b", "c"]) == "a, b, c"
+
+
+def test_keywords_from_tags_drops_falsy() -> None:
+    assert _keywords_from_tags(["a", "", None, "b"]) == "a, b"
+
+
+def test_keywords_from_tags_empty() -> None:
+    assert _keywords_from_tags([]) == ""
