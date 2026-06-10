@@ -20,6 +20,7 @@ import pytest
 
 from pustaka.http import (
     DEFAULT_CHUNK_SIZE,
+    _request_with_retry,
     _respect_retry_after,
     _sleep_for_retry,
     download_to_path,
@@ -275,6 +276,77 @@ def test_http_get_honors_retry_after_header() -> None:
         assert elapsed < 5.0
         # First call short-circuited the original; only the 2nd increments.
         assert state["request_count"] == 1
+    finally:
+        stop()
+
+
+# ----- _request_with_retry ---------------------------------------------------
+
+
+def test_request_with_retry_exhausts_and_raises_last_error() -> None:
+    """With retries=2, _request_with_retry should make exactly 3 attempts
+    and raise the last exception it caught."""
+    stop, base, state, handler = _start_server()
+    try:
+        state["status"] = 500
+        state["body"] = b"nope"
+        calls = {"n": 0}
+
+        def on_resp(_resp):
+            calls["n"] += 1
+
+        with pytest.raises(Exception):
+            _request_with_retry(
+                base + "/",
+                timeout_s=5,
+                retries=2,
+                backoff_s=0,
+                insecure_ssl=False,
+                on_response=on_resp,
+            )
+        # 1 initial attempt + 2 retries = 3 attempts total.
+        # (on_response never runs because _open raises HTTPError on the 500.)
+        assert calls["n"] == 0
+        assert state["request_count"] == 3
+    finally:
+        stop()
+
+
+def test_request_with_retry_transient_exception_then_success() -> None:
+    """A non-HTTPError exception (here ``OSError``) should be retried with
+    backoff, and the success path should run on a later attempt. Proves the
+    default ``retryable`` tuple covers ``OSError`` (the latent gap that the
+    refactor closed)."""
+    stop, base, state, _h = _start_server()
+    try:
+        # _open raises HTTPError on 4xx/5xx via urlopen. To exercise the
+        # ``except retryable`` branch we monkey-patch _open to raise OSError
+        # on the first call and succeed on subsequent calls.
+        import pustaka.http as http_mod
+
+        original_open = http_mod._open
+        call_state = {"n": 0}
+
+        def flaky_open(url, **kwargs):
+            call_state["n"] += 1
+            if call_state["n"] == 1:
+                raise OSError("simulated transient")
+            return original_open(url, **kwargs)
+
+        http_mod._open = flaky_open
+        try:
+            result = _request_with_retry(
+                base + "/",
+                timeout_s=5,
+                retries=2,
+                backoff_s=0,
+                insecure_ssl=False,
+                on_response=lambda r: r.read(),
+            )
+        finally:
+            http_mod._open = original_open
+        assert result == state["body"]
+        assert call_state["n"] == 2  # one transient failure + one success
     finally:
         stop()
 

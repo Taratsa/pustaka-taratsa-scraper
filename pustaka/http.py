@@ -21,7 +21,7 @@ import ssl
 import time
 import urllib.error
 import urllib.request
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, Optional, Tuple
 
 from pustaka.io import guess_extension, try_filename_from_content_disposition
 
@@ -31,6 +31,17 @@ DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; pustaka-taratsa-scraper/1.0)"
 # small enough to flush progress on slow links, large enough to keep
 # syscalls in check on fast links.
 DEFAULT_CHUNK_SIZE = 1024 * 128
+
+# Transient (non-HTTPError) exceptions that should trigger a retry with
+# backoff. ``HTTPError`` is handled separately in the retry loop so we can
+# honor ``Retry-After``; everything else goes through this tuple. ``OSError``
+# covers lower-level socket / file issues that ``URLError`` may not wrap on
+# every platform.
+_RETRYABLE_TRANSIENT: Tuple[type, ...] = (
+    urllib.error.URLError,
+    socket.timeout,
+    OSError,
+)
 
 
 # ----- internal: retry/backoff helpers ---------------------------------------
@@ -84,6 +95,52 @@ def _open(url: str, *, timeout_s: int, context: Optional[ssl.SSLContext]):
     return urllib.request.urlopen(req, timeout=timeout_s, context=context)
 
 
+def _request_with_retry(
+    url: str,
+    *,
+    timeout_s: int,
+    retries: int,
+    backoff_s: float,
+    insecure_ssl: bool,
+    on_response: Callable[[Any], Any],
+    retryable: Tuple[type, ...] = _RETRYABLE_TRANSIENT,
+) -> Any:
+    """GET ``url`` with retries; on success, call ``on_response(resp)``.
+
+    ``on_response`` is invoked with the open response object (the body is
+    still to be read) and is responsible for reading it and returning the
+    value the caller wants. Any exception ``on_response`` raises is treated
+    like an exception from the open itself: retried with backoff if it
+    matches ``retryable``, otherwise propagated.
+
+    On ``HTTPError``, ``Retry-After`` is honored when present, otherwise the
+    exponential-backoff helper is used. After the retry budget is exhausted,
+    the last exception is re-raised.
+    """
+    context = ssl._create_unverified_context() if insecure_ssl else None
+    last_err: Optional[BaseException] = None
+    for attempt in range(retries + 1):
+        try:
+            with _open(url, timeout_s=timeout_s, context=context) as resp:
+                return on_response(resp)
+        except urllib.error.HTTPError as e:
+            last_err = e
+            # 429 / 503: honor Retry-After if present
+            delay = _respect_retry_after(e.headers)
+            if attempt >= retries:
+                break
+            time.sleep(
+                delay if delay is not None else _sleep_for_retry(attempt, backoff_s)
+            )
+        except retryable as e:
+            last_err = e
+            if attempt >= retries:
+                break
+            time.sleep(_sleep_for_retry(attempt, backoff_s))
+    assert last_err is not None  # noqa: S101
+    raise last_err
+
+
 # ----- public: response readers ----------------------------------------------
 
 
@@ -96,29 +153,19 @@ def http_get_text(
     insecure_ssl: bool = False,
 ) -> str:
     """GET ``url`` and return the body decoded as text."""
-    context = ssl._create_unverified_context() if insecure_ssl else None
-    last_err: Optional[Exception] = None
-    for attempt in range(retries + 1):
-        try:
-            with _open(url, timeout_s=timeout_s, context=context) as resp:
-                charset = resp.headers.get_content_charset() or "utf-8"
-                return resp.read().decode(charset, errors="replace")
-        except urllib.error.HTTPError as e:
-            last_err = e
-            # 429 / 503: honor Retry-After if present
-            delay = _respect_retry_after(e.headers)
-            if attempt >= retries:
-                break
-            time.sleep(
-                delay if delay is not None else _sleep_for_retry(attempt, backoff_s)
-            )
-        except (urllib.error.URLError, socket.timeout) as e:
-            last_err = e
-            if attempt >= retries:
-                break
-            time.sleep(_sleep_for_retry(attempt, backoff_s))
-    assert last_err is not None  # noqa: S101 - last_err is set when loop exits without returning
-    raise last_err
+
+    def read_text(resp: Any) -> str:
+        charset = resp.headers.get_content_charset() or "utf-8"
+        return resp.read().decode(charset, errors="replace")
+
+    return _request_with_retry(
+        url,
+        timeout_s=timeout_s,
+        retries=retries,
+        backoff_s=backoff_s,
+        insecure_ssl=insecure_ssl,
+        on_response=read_text,
+    )
 
 
 def http_get_json(
@@ -149,30 +196,64 @@ def http_get_bytes(
     insecure_ssl: bool = False,
 ) -> Tuple[bytes, Optional[str]]:
     """GET ``url`` and return (body_bytes, content_type)."""
-    context = ssl._create_unverified_context() if insecure_ssl else None
-    last_err: Optional[Exception] = None
-    for attempt in range(retries + 1):
-        try:
-            with _open(url, timeout_s=timeout_s, context=context) as resp:
-                return resp.read(), resp.headers.get("Content-Type")
-        except urllib.error.HTTPError as e:
-            last_err = e
-            delay = _respect_retry_after(e.headers)
-            if attempt >= retries:
-                break
-            time.sleep(
-                delay if delay is not None else _sleep_for_retry(attempt, backoff_s)
-            )
-        except (urllib.error.URLError, socket.timeout) as e:
-            last_err = e
-            if attempt >= retries:
-                break
-            time.sleep(_sleep_for_retry(attempt, backoff_s))
-    assert last_err is not None  # noqa: S101
-    raise last_err
+
+    def read_bytes(resp: Any) -> Tuple[bytes, Optional[str]]:
+        return resp.read(), resp.headers.get("Content-Type")
+
+    return _request_with_retry(
+        url,
+        timeout_s=timeout_s,
+        retries=retries,
+        backoff_s=backoff_s,
+        insecure_ssl=insecure_ssl,
+        on_response=read_bytes,
+    )
 
 
 # ----- public: streaming downloader -------------------------------------------
+
+
+def _stream_response_to_disk(
+    resp: Any, dest_path: str, chunk_size: int
+) -> str:
+    """Stream ``resp`` to ``dest_path`` via a ``.part`` staging file and
+    return the file's extension.
+
+    On any error (read failure, 0-byte detection, etc.) the partial
+    ``.part`` file is removed so the caller can retry without leaving
+    stale state on disk. The final ``dest_path`` is removed explicitly by
+    the 0-byte branch below before raising; this helper never touches a
+    successfully-written ``dest_path``.
+    """
+    content_type = resp.headers.get("Content-Type")
+    content_disposition = resp.headers.get("Content-Disposition")
+    tmp = dest_path + ".part"
+    try:
+        with open(tmp, "wb") as f:
+            while True:
+                chunk = resp.read(chunk_size)
+                if not chunk:
+                    break
+                f.write(chunk)
+        os.replace(tmp, dest_path)
+        if os.path.exists(dest_path) and os.path.getsize(dest_path) == 0:
+            os.remove(dest_path)
+            raise RuntimeError("downloaded file is 0 bytes")
+        # Decide the file's "extension" — prefer Content-Disposition.
+        filename = try_filename_from_content_disposition(content_disposition)
+        if filename and "." in filename:
+            return filename.split(".")[-1].lower()
+        return guess_extension(content_type)
+    finally:
+        # Clean up the staging file on any path that didn't complete the
+        # ``os.replace`` (i.e. a read/write error). On success ``tmp`` is
+        # gone; on the 0-byte branch ``dest_path`` is already gone too, so
+        # this finally is a no-op.
+        if os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
 
 
 def download_to_path(
@@ -192,51 +273,11 @@ def download_to_path(
     failure. A 0-byte response is treated as an error and the empty file is
     removed.
     """
-    context = ssl._create_unverified_context() if insecure_ssl else None
-    last_err: Optional[Exception] = None
-    for attempt in range(retries + 1):
-        try:
-            with _open(url, timeout_s=timeout_s, context=context) as resp:
-                content_type = resp.headers.get("Content-Type")
-                content_disposition = resp.headers.get("Content-Disposition")
-                tmp = dest_path + ".part"
-                with open(tmp, "wb") as f:
-                    while True:
-                        chunk = resp.read(chunk_size)
-                        if not chunk:
-                            break
-                        f.write(chunk)
-                os.replace(tmp, dest_path)
-                if os.path.exists(dest_path) and os.path.getsize(dest_path) == 0:
-                    try:
-                        os.remove(dest_path)
-                    except OSError:
-                        pass
-                    raise RuntimeError("downloaded file is 0 bytes")
-                # Decide the file's "extension" — prefer Content-Disposition.
-                filename = try_filename_from_content_disposition(content_disposition)
-                if filename and "." in filename:
-                    return filename.split(".")[-1].lower()
-                return guess_extension(content_type)
-        except urllib.error.HTTPError as e:
-            last_err = e
-            delay = _respect_retry_after(e.headers)
-            if attempt >= retries:
-                break
-            time.sleep(
-                delay if delay is not None else _sleep_for_retry(attempt, backoff_s)
-            )
-        except (urllib.error.URLError, socket.timeout, OSError) as e:
-            last_err = e
-            if attempt >= retries:
-                break
-            time.sleep(_sleep_for_retry(attempt, backoff_s))
-        finally:
-            tmp = dest_path + ".part"
-            if os.path.exists(tmp):
-                try:
-                    os.remove(tmp)
-                except OSError:
-                    pass
-    assert last_err is not None  # noqa: S101
-    raise last_err
+    return _request_with_retry(
+        url,
+        timeout_s=timeout_s,
+        retries=retries,
+        backoff_s=backoff_s,
+        insecure_ssl=insecure_ssl,
+        on_response=lambda resp: _stream_response_to_disk(resp, dest_path, chunk_size),
+    )
