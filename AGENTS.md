@@ -12,17 +12,43 @@ Scraper collection to gather books from various Indonesian digital library sourc
 | Kemendikdasmen | Repositori perpustakaan Kemendikdasmen | Educational materials |
 | Archipelago AAA | Archive.org collection | Historical archives |
 | Api Kartini | Google Drive dump | Indonesian women's magazine archive |
+| Pussinbed | Various sources | Book aggregator |
+| QiArchive | Archive.org | General archive |
+
+## Package Structure
+
+```
+pustaka/               # Core library
+├── cli.py             # CLI argument parsing
+├── config.py          # Configuration management
+├── http.py            # HTTP client with retry/logging
+├── io.py              # File I/O utilities
+├── manifest.py        # Manifest tracking
+├── parallel.py        # Parallel execution helpers
+├── pdf.py             # PDF metadata operations
+└── progress.py        # Progress tracking
+
+scrape_archipelago_aaa/  # Archipelago AAA scraper package
+├── _download.py       # Download logic
+├── _output.py         # Output formatting
+└── _search.py         # Search functionality
+```
 
 ## Scripts
 
-- `scrape_langka_logos.py` — Langka Logos API scraper
-- `scrape_masasilam.py` — MasasilaM scraper
-- `scrape_kabe.py` — Kacabenggala scraper
-- `scrape_kemendikdasmen.py` — Kemendikdasmen scraper
-- `scrape_archipelago_aaa.py` — Archipelago AAA scraper
-- `scrape_kartini_drive.py` — Api Kartini Google Drive scraper
-- `pdf_metadata_embed.py` — Embed PDF metadata (Info + XMP)
-- `verify_pdf_metadata.py` — Verify embedded PDF metadata
+| Script | Description |
+|--------|-------------|
+| `scrape_langka_logos.py` | Langka Logos API scraper |
+| `scrape_masasilam.py` | MasasilaM scraper |
+| `scrape_kabe.py` | Kacabenggala scraper |
+| `scrape_kemendikdasmen.py` | Kemendikdasmen scraper |
+| `scrape_archipelago_aaa.py` | Archipelago AAA scraper |
+| `scrape_kartini_drive.py` | Api Kartini Google Drive scraper |
+| `scrape_pussinbed.py` | Pussinbed aggregator |
+| `scrape_qiarchive.py` | QiArchive scraper |
+| `scrape_books.py` | Generic book scraper |
+| `pdf_metadata_embed.py` | Embed PDF metadata (Info + XMP) |
+| `verify_pdf_metadata.py` | Verify embedded PDF metadata |
 
 ## Requirements
 
@@ -65,4 +91,17 @@ uv run python scrape_kabe.py
 uv run python scrape_kemendikdasmen.py
 uv run python scrape_archipelago_aaa.py
 uv run python scrape_kartini_drive.py
+uv run python scrape_pussinbed.py
+uv run python scrape_qiarchive.py
+uv run python scrape_books.py
+
+# PDF utilities
+uv run python pdf_metadata_embed.py
+uv run python verify_pdf_metadata.py
+```
+
+## Testing
+
+```bash
+uv run pytest tests/
 ```
