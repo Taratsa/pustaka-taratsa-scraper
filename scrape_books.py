@@ -742,8 +742,8 @@ def main() -> None:
     parser.add_argument(
         "--download-docs-with-metadata",
         action=argparse.BooleanOptionalAction,
-        default=False,
-        help="Download documents and immediately embed PDF metadata (Info+XMP) from docs_manifest.json",
+        default=True,
+        help="Download documents and immediately embed PDF metadata (Info+XMP) from docs_manifest.json (default: enabled). Use --no-download-docs-with-metadata to skip.",
     )
     parser.add_argument(
         "--docs-dir", default="output/docs", help="Documents download directory"

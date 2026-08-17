@@ -4,16 +4,19 @@ Scraper collection to gather books from various Indonesian digital library sourc
 
 ## Sources
 
-| Source | URL | Description |
-|--------|-----|-------------|
-| Langka Logos | `https://langka.logosid.app/` | Paginated JSON API |
-| MasasilaM | `https://masasilam.com/api/books` | Indonesian books |
-| Kacabenggala | `https://kabe.drepram.com/` | Static Next.js site with PDF downloads |
-| Kemendikdasmen | Repositori perpustakaan Kemendikdasmen | Educational materials |
-| Archipelago AAA | Archive.org collection | Historical archives |
-| Api Kartini | Google Drive dump | Indonesian women's magazine archive |
-| Pussinbed | Various sources | Book aggregator |
-| QiArchive | Archive.org | General archive |
+|Source|URL|Description|
+|---|---|---|
+|Langka Logos|`https://langka.logosid.app/`|Paginated JSON API|
+|MasasilaM|`https://masasilam.com/api/books`|Indonesian books|
+|Kacabenggala|`https://kabe.drepram.com/`|Static Next.js site with PDF downloads|
+|Kemendikdasmen|Repositori perpustakaan Kemendikdasmen|Educational materials|
+|Archipelago AAA|Archive.org collection|Historical archives|
+|Bajak Archive & Library|Archive.org account `@bajak_archive_library`|Indonesian book archive (uploader `bajakarsip@protonmail.com`)|
+|Bebaskan Buku|Archive.org account `@bebaskanbuku`|Book archive (uploader `bebaskanbuku`)|
+|SEDANE|Archive.org account `@sedane`|Labour research archive (uploader `perburuhan.sedane@gmail.com`)|
+|Api Kartini|Google Drive dump|Indonesian women's magazine archive|
+|Pussinbed|Various sources|Book aggregator|
+|QiArchive|Archive.org|General archive|
 
 ## Package Structure
 
@@ -21,6 +24,7 @@ Scraper collection to gather books from various Indonesian digital library sourc
 pustaka/               # Core library
 ├── cli.py             # CLI argument parsing
 ├── config.py          # Configuration management
+├── epub.py            # EPUB (Dublin Core) metadata embedding
 ├── http.py            # HTTP client with retry/logging
 ├── io.py              # File I/O utilities
 ├── manifest.py        # Manifest tracking
@@ -28,8 +32,8 @@ pustaka/               # Core library
 ├── pdf.py             # PDF metadata operations
 └── progress.py        # Progress tracking
 
-scrape_archipelago_aaa/  # Archipelago AAA scraper package
-├── _download.py       # Download logic
+scrape_archipelago_aaa/  # Shared archive.org account scraper package
+├── _download.py       # Download + metadata embed (PDF/EPUB)
 ├── _output.py         # Output formatting
 └── _search.py         # Search functionality
 ```
@@ -37,12 +41,15 @@ scrape_archipelago_aaa/  # Archipelago AAA scraper package
 ## Scripts
 
 | Script | Description |
-|--------|-------------|
+|---|---|
 | `scrape_langka_logos.py` | Langka Logos API scraper |
 | `scrape_masasilam.py` | MasasilaM scraper |
 | `scrape_kabe.py` | Kacabenggala scraper |
 | `scrape_kemendikdasmen.py` | Kemendikdasmen scraper |
-| `scrape_archipelago_aaa.py` | Archipelago AAA scraper |
+| `scrape_archipelago_aaa.py` | Archive.org account scraper (parameterized) |
+| `scrape_bajak_archive_library.py` | Archive.org `@bajak_archive_library` |
+| `scrape_bebaskanbuku.py` | Archive.org `@bebaskanbuku` |
+| `scrape_sedane.py` | Archive.org `@sedane` |
 | `scrape_kartini_drive.py` | Api Kartini Google Drive scraper |
 | `scrape_pussinbed.py` | Pussinbed aggregator |
 | `scrape_qiarchive.py` | QiArchive scraper |
@@ -90,6 +97,9 @@ uv run python scrape_masasilam.py
 uv run python scrape_kabe.py
 uv run python scrape_kemendikdasmen.py
 uv run python scrape_archipelago_aaa.py
+uv run python scrape_bajak_archive_library.py
+uv run python scrape_bebaskanbuku.py
+uv run python scrape_sedane.py
 uv run python scrape_kartini_drive.py
 uv run python scrape_pussinbed.py
 uv run python scrape_qiarchive.py

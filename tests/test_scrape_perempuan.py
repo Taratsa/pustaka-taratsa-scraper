@@ -37,6 +37,23 @@ def test_magazine_metadata_uses_publisher_and_issue_title() -> None:
     assert scraper._publisher_for(item) == "Api Kartini"
     assert scraper._pdf_title_for({"kind": "buku", "title": "A book"}) == "A book"
 
+def test_newspaper_metadata_uses_publication_title() -> None:
+    item = scraper._normalize_item(
+        "koran",
+        {
+            "id": "68",
+            "title": "Soenting Melajoe",
+            "year": "1914",
+            "month": "1",
+            "date": "9",
+            "no.": "2",
+        },
+    )
+    assert scraper._publisher_for(item) == "Soenting Melajoe"
+    assert scraper._pdf_title_for(item) == "Soenting Melajoe — No. 2 (9/1/1914)"
+
+    assert scraper._publisher_for({"kind": "koran", "title": ""}) == scraper.PUBLISHER
+
 
 def test_normalize_item_preserves_source_schema() -> None:
     row = scraper._normalize_item(

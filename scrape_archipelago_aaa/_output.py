@@ -122,6 +122,8 @@ def flush_outputs(
     manifest: List[Dict[str, Any]],
     *,
     meta: Optional[Dict[str, Any]] = None,
+    account_id: Optional[str] = None,
+    uploader_email: Optional[str] = None,
 ) -> None:
     """Write books.json + books.csv incrementally.
 
@@ -131,8 +133,8 @@ def flush_outputs(
     """
     if meta is None:
         meta = {
-            "account_id": ACCOUNT_ID,
-            "uploader_email": UPLOADER_EMAIL,
+            "account_id": account_id or ACCOUNT_ID,
+            "uploader_email": uploader_email or UPLOADER_EMAIL,
             "item_count": len(items),
             "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }

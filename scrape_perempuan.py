@@ -183,9 +183,23 @@ def _title_for(item: Dict[str, Any]) -> str:
 
 
 def _pdf_title_for(item: Dict[str, Any]) -> str:
-    """Return an issue-specific PDF title for magazine records."""
+    """Return a source-style issue title for magazine and newspaper records."""
     title = _title_for(item)
-    if str(item.get("kind") or "") != "majalah":
+    kind = str(item.get("kind") or "")
+    if kind == "koran":
+        issue_number = str(item.get("no.") or "").strip()
+        day = str(item.get("date") or "").strip()
+        month = str(item.get("month") or "").strip()
+        year = str(item.get("year") or "").strip()
+        issue_date = "/".join(part for part in (day, month, year) if part)
+        if issue_number and issue_date:
+            return f"{title} — No. {issue_number} ({issue_date})"
+        if issue_number:
+            return f"{title} — No. {issue_number}"
+        if issue_date:
+            return f"{title} ({issue_date})"
+        return title
+    if kind != "majalah":
         return title
     number = str(item.get("number") or "").strip()
     year = str(item.get("year") or "").strip()
@@ -199,8 +213,9 @@ def _pdf_title_for(item: Dict[str, Any]) -> str:
 
 
 def _publisher_for(item: Dict[str, Any]) -> str:
-    """Use the magazine API title as publisher, not as the issue title."""
-    if str(item.get("kind") or "") == "majalah":
+    """Use the collection's displayed publication name as the PDF publisher."""
+    kind = str(item.get("kind") or "")
+    if kind in {"majalah", "koran"}:
         return str(item.get("title") or PUBLISHER)
     return PUBLISHER
 

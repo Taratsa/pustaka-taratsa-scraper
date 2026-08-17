@@ -13,9 +13,9 @@ import os
 import urllib.parse
 from typing import Any, Dict, Optional
 
+from pustaka.epub import embed_epub_metadata
 from pustaka.http import download_to_path
 from pustaka.pdf import embed_pdf_metadata
-from scrape_archipelago_aaa import PUBLISHER
 
 LOG = logging.getLogger(__name__)
 
@@ -25,6 +25,7 @@ def _build_subject_string(
     description: str,
     publisher: str,
     date: str,
+    default_publisher: str,
 ) -> str:
     """Pick a sensible subject string from the available item metadata."""
     if description and description not in ("-", "", "None"):
@@ -32,8 +33,8 @@ def _build_subject_string(
     if publisher:
         return f"{publisher} · {date}" if date else publisher
     if date:
-        return f"{PUBLISHER} · {date}"
-    return PUBLISHER
+        return f"{default_publisher} · {date}"
+    return default_publisher
 
 
 def _embed_pdf(
@@ -45,20 +46,33 @@ def _embed_pdf(
     date: str,
     subject: str,
     keywords: str,
+    default_publisher: str,
     backup: bool = False,
 ) -> None:
     try:
-        embed_pdf_metadata(
-            path,
-            title=title,
-            author=author,
-            subject=subject,
-            keywords=keywords,
-            publisher=publisher if publisher else PUBLISHER,
-            creation_date=date,
-            write_xmp=True,
-            backup=backup,
-        )
+        if path.lower().endswith(".epub"):
+            embed_epub_metadata(
+                path,
+                title=title,
+                author=author,
+                subject=subject,
+                keywords=keywords,
+                publisher=publisher if publisher else default_publisher,
+                publication_date=date,
+                backup=backup,
+            )
+        else:
+            embed_pdf_metadata(
+                path,
+                title=title,
+                author=author,
+                subject=subject,
+                keywords=keywords,
+                publisher=publisher if publisher else default_publisher,
+                creation_date=date,
+                write_xmp=True,
+                backup=backup,
+            )
         LOG.info("embedded metadata into %s", os.path.basename(path))
     except Exception as e:
         LOG.error("metadata embed failed for %s: %s", os.path.basename(path), e)
@@ -95,10 +109,12 @@ def download_single(
     *,
     item: Dict[str, Any],
     files_dir: str,
+    default_publisher: str,
     embed_metadata: bool,
     embed_backup: bool,
     index: int,
     total: int,
+    skip_embed_on_cache: bool = False,
 ) -> Optional[Dict[str, Any]]:
     """Download (and optionally embed metadata for) one item's best file."""
     identifier = item["archive_identifier"]
@@ -113,7 +129,10 @@ def download_single(
     best_file = item.get("_best_file") or {}
 
     subject_str = _build_subject_string(
-        description=description, publisher=publisher, date=date
+        description=description,
+        publisher=publisher,
+        date=date,
+        default_publisher=default_publisher,
     )
 
     if not best_file:
@@ -139,6 +158,12 @@ def download_single(
     source_url = _source_url(identifier, file_name)
 
     # Already downloaded?
+    # Already downloaded — short-circuit when caller asked to skip embedded
+    # refresh (--skip-embed-on-cache). The main loop reads this from the
+    # ``skip_embed_on_cache`` arg; we also force a no-op embed if the manifest
+    # already records this exact file as ``skipped`` AND the user has run
+    # --skip-embed-on-cache on a previous invocation. This avoids spending
+    # O(file size) time re-embedding metadata on every cache hit.
     if os.path.exists(dest) and os.path.getsize(dest) > 0:
         row = _base_row(item, source_url=source_url, file_path=dest)
         row["status"] = "skipped"
@@ -146,7 +171,11 @@ def download_single(
         LOG.info(
             "%d/%d %s -> %s (skipped)", index, total, identifier, os.path.basename(dest)
         )
-        if embed_metadata and dest.lower().endswith(".pdf"):
+        if (
+            not skip_embed_on_cache
+            and embed_metadata
+            and dest.lower().endswith((".pdf", ".epub"))
+        ):
             _embed_pdf(
                 dest,
                 title=title,
@@ -155,6 +184,7 @@ def download_single(
                 date=date,
                 subject=subject_str,
                 keywords=keywords,
+                default_publisher=default_publisher,
                 backup=embed_backup,
             )
         return row
@@ -173,7 +203,7 @@ def download_single(
     row["status"] = "downloaded"
     row["error"] = None
     LOG.info("%d/%d %s -> %s", index, total, identifier, os.path.basename(dest))
-    if embed_metadata and dest.lower().endswith(".pdf"):
+    if embed_metadata and dest.lower().endswith((".pdf", ".epub")):
         _embed_pdf(
             dest,
             title=title,
@@ -182,6 +212,7 @@ def download_single(
             date=date,
             subject=subject_str,
             keywords=keywords,
+            default_publisher=default_publisher,
             backup=embed_backup,
         )
     return row

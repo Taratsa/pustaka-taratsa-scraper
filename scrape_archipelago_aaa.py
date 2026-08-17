@@ -25,7 +25,7 @@ import sys
 import time
 from typing import Any, Dict, List, Optional
 
-from scrape_archipelago_aaa import ACCOUNT_ID, UPLOADER_EMAIL
+from scrape_archipelago_aaa import ACCOUNT_ID, PUBLISHER, UPLOADER_EMAIL
 from scrape_archipelago_aaa._download import download_single
 from scrape_archipelago_aaa._output import flush_outputs, write_files_manifest
 from scrape_archipelago_aaa._search import (
@@ -40,51 +40,70 @@ def main() -> None:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
-    parser = argparse.ArgumentParser(
-        description=f"Scrape archive.org account {ACCOUNT_ID} via uploader email"
+    p = argparse.ArgumentParser(
+        description="Scrape an archive.org account via uploader email"
     )
-    parser.add_argument(
+    p.add_argument(
+        "--account-id",
+        default=ACCOUNT_ID,
+        help=f"archive.org account page identifier (default: {ACCOUNT_ID})",
+    )
+    p.add_argument(
+        "--uploader-email",
+        default=UPLOADER_EMAIL,
+        help=f"Uploader email used in advancedsearch (default: {UPLOADER_EMAIL})",
+    )
+    p.add_argument(
+        "--publisher",
+        default=PUBLISHER,
+        help="Fallback publisher name used in embedded PDF metadata",
+    )
+    p.add_argument(
         "--out-dir", default="output/archipelago-aaa", help="books.json / books.csv"
     )
-    parser.add_argument("--timeout-s", type=int, default=60)
-    parser.add_argument("--retries", type=int, default=3)
-    parser.add_argument(
+    p.add_argument("--timeout-s", type=int, default=60)
+    p.add_argument("--retries", type=int, default=3)
+    p.add_argument(
         "--sleep-s",
         type=float,
         default=0.05,
         help="Deprecated — unused, kept for compat",
     )
-    parser.add_argument(
+    p.add_argument(
         "--max-workers",
         type=int,
         default=16,
         help="Deprecated — sequential per-item processing",
     )
 
-    parser.add_argument(
+    p.add_argument(
         "--force-refresh",
         action="store_true",
         help="Re-fetch metadata for ALL items (not just new ones).",
     )
 
-    parser.add_argument(
+    p.add_argument(
         "--download-pdfs",
         action=argparse.BooleanOptionalAction,
         default=True,
         help="Download missing PDFs into --files-dir (default: enabled).",
     )
-    parser.add_argument("--files-dir", default="output/archipelago-aaa/files")
-    parser.add_argument("--pdfs-sleep-s", type=float, default=0.1)
-    parser.add_argument(
+    p.add_argument("--files-dir", default="output/archipelago-aaa/files")
+    p.add_argument("--pdfs-sleep-s", type=float, default=0.1)
+    p.add_argument(
         "--no-embed-pdf-metadata",
         action="store_true",
         help="Do not embed title/author/subject/keywords (+XMP) into downloaded PDFs",
     )
-    parser.add_argument(
+    p.add_argument(
+        "--skip-embed-on-cache",
+        action="store_true",
+        help="Skip re-embedding PDF metadata when the file is already on disk (skips fresh downloads cleanly).",
+    )
+    p.add_argument(
         "--embed-backup", action="store_true", help="Create .bak before embedding"
     )
-
-    args = parser.parse_args()
+    args = p.parse_args()
 
     books_json_path = os.path.join(args.out_dir, "books.json")
     files_dir = args.files_dir
@@ -105,9 +124,9 @@ def main() -> None:
         )
 
     # Discover identifiers (this tells us about new items since the last run).
-    LOG.info("searching archive.org for uploader=%s ...", UPLOADER_EMAIL)
+    LOG.info("searching archive.org for uploader=%s ...", args.uploader_email)
     all_identifiers = get_all_identifiers_via_api(
-        uploader_email=UPLOADER_EMAIL, retries=args.retries
+        uploader_email=args.uploader_email, retries=args.retries
     )
     LOG.info("found %d items total", len(all_identifiers))
 
@@ -158,28 +177,24 @@ def main() -> None:
 
         all_items.append(item)
 
-        # 2. Download (if enabled).
         if args.download_pdfs:
             file_manifest = download_single(
                 item=item,
                 files_dir=files_dir,
+                default_publisher=args.publisher,
                 embed_metadata=not args.no_embed_pdf_metadata,
                 embed_backup=args.embed_backup,
                 index=i,
                 total=n,
+                skip_embed_on_cache=args.skip_embed_on_cache,
             )
             if file_manifest:
                 manifest.append(file_manifest)
-
-        # 3. Flush books.json every 100 items so a crash doesn't lose work.
-        if i % 100 == 0 or i == n:
-            flush_outputs(args.out_dir, all_items, manifest)
-            LOG.info("flushed %d/%d items to books.json", i, n)
-
     # Final flush with the canonical meta envelope.
     meta = {
-        "account_id": ACCOUNT_ID,
-        "uploader_email": UPLOADER_EMAIL,
+        "account_id": args.account_id,
+        "uploader_email": args.uploader_email,
+        "publisher": args.publisher,
         "item_count": len(all_items),
         "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }

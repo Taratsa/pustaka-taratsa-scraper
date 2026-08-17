@@ -19,3 +19,4 @@ node_modules/
 
 # Downloaded files (scraped content)
 output/
+.codegraph/daemon.pid

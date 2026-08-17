@@ -272,6 +272,7 @@ def scrape_subject_page(
     files_dir: Optional[str] = None,
     embed_metadata: bool = True,
     embed_backup: bool = False,
+    skip_download: bool = False,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]], List[Dict[str, Any]]]:
     if not subject_path.startswith("/"):
         subject_path = "/" + subject_path
@@ -335,7 +336,6 @@ def scrape_subject_page(
                     "error": "no pdf_url",
                 }
             )
-            LOG.info(f"[{subject_path}] No PDF URL for {i + 1}/{len(items)}")
         else:
             slug = _slugify(title) if title and title != item_id else item_id
             if files_dir:
@@ -363,6 +363,27 @@ def scrape_subject_page(
                     }
                 )
                 LOG.info(f"[{subject_path}] PDF skipped {i + 1}/{len(items)}: {dest}")
+            elif skip_download:
+                manifest.append(
+                    {
+                        "id": item_id,
+                        "title": title,
+                        "author": author,
+                        "year": year,
+                        "date": date,
+                        "publisher": publisher,
+                        "isbn": isbn,
+                        "type": item_type,
+                        "subjects": subjects_str,
+                        "abstract": abstract,
+                        "source_url": pdf_url,
+                        "file_path": None,
+                        "status": "metadata-only",
+                    }
+                )
+                LOG.info(
+                    f"[{subject_path}] Metadata-only {i + 1}/{len(items)}: {dest}"
+                )
             else:
                 try:
                     _download_stream(
@@ -720,6 +741,7 @@ def run_subject(
     embed_backup: bool,
     parent_path: Optional[str] = None,
     parent_name: Optional[str] = None,
+    skip_download: bool = False,
 ) -> None:
     folder_slug = _slugify(subject_name)
     if parent_name:
@@ -736,9 +758,9 @@ def run_subject(
         retries=retries,
         backoff_s=backoff_s,
         sleep_s=sleep_s,
-        files_dir=files_dir,
         embed_metadata=embed_metadata,
         embed_backup=embed_backup,
+        skip_download=skip_download,
     )
     LOG.info(
         f"[{folder_slug}] Scraped {len(items)} items, {sum(1 for m in manifest if m['status'] == 'downloaded')} PDFs downloaded."
@@ -783,6 +805,11 @@ def main() -> None:
     )
     p.add_argument(
         "--embed-backup", action="store_true", help="Create .bak before embedding"
+    )
+    p.add_argument(
+        "--skip-download",
+        action="store_true",
+        help="Metadata-only pass: fetch each item page, write items.json/csv, but do not download or embed PDFs.",
     )
 
     args = p.parse_args()
@@ -829,6 +856,7 @@ def main() -> None:
                 embed_backup=args.embed_backup,
                 parent_path=parent_path,
                 parent_name=parent_name,
+                skip_download=args.skip_download,
             )
         else:
             found = _find_subject_by_name(
@@ -862,6 +890,7 @@ def main() -> None:
                 embed_backup=args.embed_backup,
                 parent_path=found.get("parent_path"),
                 parent_name=parent_name,
+                skip_download=args.skip_download,
             )
         return
 
@@ -894,6 +923,7 @@ def main() -> None:
             embed_backup=args.embed_backup,
             parent_path=s.get("parent_path"),
             parent_name=parent_name,
+            skip_download=args.skip_download,
         )
         if args.sleep_s > 0:
             time.sleep(args.sleep_s)
