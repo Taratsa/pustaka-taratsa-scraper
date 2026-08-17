@@ -45,6 +45,7 @@ DEFAULT_OUTPUT_LAYOUT: Dict[str, SourceLayout] = {
         csv_name="api_kartini.csv",
     ),
     "pussinbed": SourceLayout("output/pussinbed", "output/pussinbed/files"),
+    "perempuan": SourceLayout("output/perempuan", "output/perempuan/files"),
 }
 
 

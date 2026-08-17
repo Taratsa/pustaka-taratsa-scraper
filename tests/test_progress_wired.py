@@ -26,6 +26,13 @@ EXPECTED = [
         ],
     ),
     (
+        ROOT / "scrape_perempuan.py",
+        [
+            r"iter_with_progress\(\s*selected,\s*desc=\"collections\"",
+            r"iter_with_progress\(\s*pdf_items,\s*desc=\"pdfs\"",
+        ],
+    ),
+    (
         ROOT / "scrape_masasilam.py",
         [
             r"iter_with_progress\(\s*range\(start_page, end_page \+ 1\)",

@@ -27,6 +27,7 @@ README = ROOT / "README.md"
 
 SOURCES_IN_README = [
     "langka_logos",
+    "perempuan",
     "masasilam",
     "kabe",
     "kemendikdasmen",

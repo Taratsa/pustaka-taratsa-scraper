@@ -7,6 +7,7 @@ Scraper collection to gather books from various Indonesian digital library sourc
 | Source | URL | Description |
 |--------|-----|-------------|
 | Langka Logos | `https://langka.logosid.app/` | Paginated JSON API |
+| Ensiklopedia Perempuan | `https://perempuan.logosid.app/` | Indonesian women's magazine, newspaper, and book archive |
 | MasasilaM | `https://masasilam.com/api/books` | Indonesian books |
 | Kacabenggala | `https://kabe.drepram.com/` | Static Next.js site with PDF downloads |
 | Kemendikdasmen | Repositori perpustakaan Kemendikdasmen | Educational materials |
@@ -16,6 +17,7 @@ Scraper collection to gather books from various Indonesian digital library sourc
 ## Scripts
 
 - `scrape_langka_logos.py` — Langka Logos API scraper
+- `scrape_perempuan.py` — Ensiklopedia Perempuan scraper
 - `scrape_masasilam.py` — MasasilaM scraper
 - `scrape_kabe.py` — Kacabenggala scraper
 - `scrape_kemendikdasmen.py` — Kemendikdasmen scraper
@@ -41,6 +43,7 @@ All output goes to `output/`. The canonical layout (source name → output direc
 output/
 ├── books.json / books.csv              # Langka Logos (root by default)
 ├── langka_logos/
+├── perempuan/                          # books.json / books.csv + files/
 ├── masasilam/
 ├── kabe/
 ├── kemendikdasmen/
@@ -66,6 +69,41 @@ uv run python scrape_kemendikdasmen.py
 uv run python scrape_archipelago_aaa.py
 uv run python scrape_kartini_drive.py
 ```
+
+## Ensiklopedia Perempuan (`perempuan.logosid.app`)
+
+Fetches the site's complete, unpaginated JSON collections `/api/majalah`,
+`/api/koran`, and `/api/buku`. Each collection has PDF previews at
+`/api/preview/{kind}/{id}`. The site's separate article collection is not
+scraped. The scraper does not call `/api/views`, so scraping does not inflate
+the site's view counters.
+
+```bash
+# Fetch all three collections and download magazine, newspaper, and book PDFs
+uv run python scrape_perempuan.py
+
+# Metadata only
+uv run python scrape_perempuan.py --no-download-pdfs
+
+# Smoke test: first two records from each downloadable collection
+uv run python scrape_perempuan.py --limit 2 --no-download-pdfs
+
+# One collection or a separate output directory
+uv run python scrape_perempuan.py --kind buku --out-dir output/perempuan-books
+```
+
+Outputs default to `output/perempuan/`:
+
+- `books.json` / `books.csv`: normalized records with `kind`, source/detail
+  URLs, and original collection fields.
+- `books_manifest.json` / `books_manifest.csv`: PDF download status and
+  metadata for `majalah`, `koran`, and `buku`. Magazine PDFs use the source
+  `title` as `/Publisher` and include issue number/year in `/Title`.
+- `files/<kind>-<id>-<title>.pdf`: downloaded previews with embedded PDF
+  metadata unless `--no-embed-pdf-metadata` is set.
+
+The API arrays are fetched in full; `--limit` only limits records written and
+downloaded per selected collection.
 
 ## Langka Logos (`langka.logosid.app`)
 

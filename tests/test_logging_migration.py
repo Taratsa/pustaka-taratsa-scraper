@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # are excluded; the test for them is just "no print() at module level".)
 MODULES_WITH_LOG = [
     "scrape_books.py",
+    "scrape_perempuan.py",
     "scrape_kartini_drive.py",
     "scrape_kemendikdasmen.py",
     "scrape_pussinbed.py",
@@ -35,6 +36,7 @@ MODULES_WITH_LOG = [
 
 ALL_SCRAPER_FILES = [
     "scrape_books.py",
+    "scrape_perempuan.py",
     "scrape_kabe.py",
     "scrape_kartini_drive.py",
     "scrape_kemendikdasmen.py",
@@ -92,6 +94,7 @@ def test_no_module_level_print(rel: str) -> None:
     "rel",
     [
         "scrape_books.py",
+        "scrape_perempuan.py",
         "scrape_kartini_drive.py",
         "scrape_kemendikdasmen.py",
         "scrape_pussinbed.py",

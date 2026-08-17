@@ -21,6 +21,7 @@ dev = [
 [project.scripts]
 # Real entry point — replaces the old thin wrapper that just re-exported main().
 scrape-langka-logos = "scrape_langka_logos:main"
+scrape-perempuan = "scrape_perempuan:main"
 
 [build-system]
 requires = ["hatchling"]
