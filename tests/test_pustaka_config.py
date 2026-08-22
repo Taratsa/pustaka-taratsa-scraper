@@ -28,6 +28,7 @@ README = ROOT / "README.md"
 SOURCES_IN_README = [
     "langka_logos",
     "perempuan",
+    "nonviolent_conflict",
     "masasilam",
     "kabe",
     "kemendikdasmen",

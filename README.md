@@ -8,16 +8,17 @@ Scraper collection to gather books from various Indonesian digital library sourc
 |--------|-----|-------------|
 | Langka Logos | `https://langka.logosid.app/` | Paginated JSON API |
 | Ensiklopedia Perempuan | `https://perempuan.logosid.app/` | Indonesian women's magazine, newspaper, and book archive |
+| International Center on Nonviolent Conflict | `https://www.nonviolent-conflict.org/resource-library/?fwp_language=bahasa-indonesia` | Indonesian civil-resistance resource library |
 | MasasilaM | `https://masasilam.com/api/books` | Indonesian books |
 | Kacabenggala | `https://kabe.drepram.com/` | Static Next.js site with PDF downloads |
 | Kemendikdasmen | Repositori perpustakaan Kemendikdasmen | Educational materials |
 | Archipelago AAA | Archive.org collection | Historical archives |
 | Api Kartini | Google Drive dump | Indonesian women's magazine archive |
-
 ## Scripts
 
 - `scrape_langka_logos.py` — Langka Logos API scraper
 - `scrape_perempuan.py` — Ensiklopedia Perempuan scraper
+- `scrape_nonviolent_conflict.py` — Indonesian ICNC Resource Library scraper
 - `scrape_masasilam.py` — MasasilaM scraper
 - `scrape_kabe.py` — Kacabenggala scraper
 - `scrape_kemendikdasmen.py` — Kemendikdasmen scraper
@@ -44,6 +45,7 @@ output/
 ├── books.json / books.csv              # Langka Logos (root by default)
 ├── langka_logos/
 ├── perempuan/                          # books.json / books.csv + files/
+├── nonviolent_conflict/                # books.json / books.csv + files/
 ├── masasilam/
 ├── kabe/
 ├── kemendikdasmen/
@@ -63,12 +65,14 @@ uv run python scrape_langka_logos.py --download-covers --download-docs
 uv run python scrape_langka_logos.py --download-docs-with-metadata
 
 # Other scrapers
+uv run python scrape_nonviolent_conflict.py --no-download-pdfs
 uv run python scrape_masasilam.py
 uv run python scrape_kabe.py
 uv run python scrape_kemendikdasmen.py
 uv run python scrape_archipelago_aaa.py
 uv run python scrape_kartini_drive.py
 ```
+
 
 ## Ensiklopedia Perempuan (`perempuan.logosid.app`)
 

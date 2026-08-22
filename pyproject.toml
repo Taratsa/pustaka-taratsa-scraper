@@ -22,6 +22,7 @@ dev = [
 # Real entry point — replaces the old thin wrapper that just re-exported main().
 scrape-langka-logos = "scrape_langka_logos:main"
 scrape-perempuan = "scrape_perempuan:main"
+scrape-nonviolent-conflict = "scrape_nonviolent_conflict:main"
 
 [build-system]
 requires = ["hatchling"]

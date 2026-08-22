@@ -46,6 +46,9 @@ DEFAULT_OUTPUT_LAYOUT: Dict[str, SourceLayout] = {
     ),
     "pussinbed": SourceLayout("output/pussinbed", "output/pussinbed/files"),
     "perempuan": SourceLayout("output/perempuan", "output/perempuan/files"),
+    "nonviolent_conflict": SourceLayout(
+        "output/nonviolent_conflict", "output/nonviolent_conflict/files"
+    ),
 }
 
 
