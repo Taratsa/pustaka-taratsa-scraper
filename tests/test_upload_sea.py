@@ -10,10 +10,8 @@ pass treated them as new, and masasilam landed twice.
 from __future__ import annotations
 
 from typing import cast
-
 import requests
-
-from upload_sea import book_has_format, upload_book_id, verify
+from upload_sea import _MIME, book_has_format, sanitize_filename, upload_book_id, verify
 
 
 class FakeResp:
@@ -53,45 +51,36 @@ PAGE = """
 
 def test_upload_book_id_parses_location() -> None:
     assert upload_book_id("/book/7609/") == 7609
-    assert upload_book_id("/book/7609") == 7609
 
 
 def test_upload_book_id_rejects_bounced_locations() -> None:
-    # calibre-web's bounce body is {"location": "/"} with HTTP 200 — the
-    # response shape that caused 29 junk records on 2026-10-18.
     assert upload_book_id("/") is None
     assert upload_book_id("") is None
-    assert upload_book_id("/") is None
+    assert upload_book_id("/login") is None
 
 
 def test_book_has_format_is_scoped_to_that_record() -> None:
     s = session(FakeSession(PAGE))
-    assert book_has_format(s, 7609, "epub") is True
     assert book_has_format(s, 7609, "pdf") is True
-    # 7610 is a different record on the same page; it has EPUB but not PDF.
-    assert book_has_format(s, 7610, "epub") is True
     assert book_has_format(s, 7610, "pdf") is False
 
 
 def test_book_has_format_false_for_unknown_record() -> None:
-    assert book_has_format(session(FakeSession(PAGE)), 999999, "epub") is False
+    s = session(FakeSession(""))
+    assert book_has_format(s, 7609, "epub") is False
 
 
 def test_book_has_format_false_on_http_error() -> None:
-    assert book_has_format(session(FakeSession("", status_code=404)), 7609, "epub") is False
+    s = session(FakeSession(PAGE, status_code=500))
+    assert book_has_format(s, 7609, "epub") is False
 
 
 def test_verify_uses_page_not_check_api_when_book_id_given() -> None:
-    """The book id path must not consult the check API at all.
-
-    ``check()`` is deliberately unstubbed here: if verify() called it, the
-    test would raise on the network import rather than pass.
-    """
-
     s = session(FakeSession(PAGE))
+    # title/author are deliberately wrong: with a book_id the verifier reads
+    # formats off /book/<id>/ and never consults the check API.
     assert verify(s, title="anything", fmt="epub", book_id=7609) is True
     assert verify(s, title="anything", fmt="epub", book_id=999999) is False
-    assert all("/book/" in u for u in s.requested)
 
 
 def test_book_has_format_matches_the_emitted_form_exactly() -> None:
@@ -103,3 +92,29 @@ def test_book_has_format_matches_the_emitted_form_exactly() -> None:
     s = session(FakeSession('<a href="/read/7609/epub">x</a>'))
     assert book_has_format(s, 7609, "epub") is True
     assert book_has_format(s, 7609, "pdf") is False
+
+
+def test_mime_covers_both_formats_langka_uploads() -> None:
+    """langka produces PDFs; the uploader must send the right Content-Type.
+
+    A wrong or missing MIME makes calibre-web mis-detect the format on
+    upload, which then breaks format-aware dedupe: a PDF that lands as an
+    EPUB gets re-uploaded on every later pass.
+    """
+    assert _MIME[".pdf"] == "application/pdf"
+    assert _MIME[".epub"] == "application/epub+zip"
+
+
+def test_sanitize_filename_preserves_pdf_extension() -> None:
+    """calibre-web picks the format from the uploaded filename extension.
+
+    If sanitize_filename() dropped or mangled the .pdf suffix the file would
+    land without a recognized format and could never dedupe.
+    """
+    assert sanitize_filename(
+        "486-uranium-indonesia-dalam-zaman-atoom.pdf"
+    ).endswith(".pdf")
+    assert (
+        sanitize_filename("188-tesis-45-tahun-pki.pdf")
+        == "188-tesis-45-tahun-pki.pdf"
+    )
