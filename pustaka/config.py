@@ -55,10 +55,6 @@ DEFAULT_OUTPUT_LAYOUT: Dict[str, SourceLayout] = {
     "nonviolent_conflict": SourceLayout(
         "output/nonviolent_conflict", "output/nonviolent_conflict/files"
     ),
-    "kontras": SourceLayout("output/kontras", "output/kontras/files"),
-    "pustaka_budaya": SourceLayout(
-        "output/pustaka_budaya", "output/pustaka_budaya/files"
-    ),
     "koalisiseni": SourceLayout("output/koalisiseni", "output/koalisiseni/files"),
     "sea_anarchist_library": SourceLayout(
         "output/sea-anarchist-library", "output/sea-anarchist-library/files"

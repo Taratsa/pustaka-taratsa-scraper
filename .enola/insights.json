@@ -1,0 +1,3078 @@
+[
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/_utils.logger_warning (41 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/_utils.logger_warning\" is depended upon by 41 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_utils.py",
+        "symbol": ".pydeps/pypdf/_utils.logger_warning",
+        "detail": "41 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_cmap.compute_space_width",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._build_destination",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._build_outline_item",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon.remove_page",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.Encryption",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.Encryption.verify_v5",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "depends on .pydeps/pypdf/_utils.logger_warning"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/_writer.PdfWriter._add_object (28 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._add_object\" is depended upon by 28 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "28 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.__init__",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_articles_thread",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._clone_outline",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._insert_filtered_annotations",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._resolve_indirect_object",
+        "detail": "depends on .pydeps/pypdf/_writer.PdfWriter._add_object"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/_utils.deprecate_with_replacement (19 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/_utils.deprecate_with_replacement\" is depended upon by 19 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_utils.py",
+        "symbol": ".pydeps/pypdf/_utils.deprecate_with_replacement",
+        "detail": "19 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon.decode_permissions",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger.__enter__",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger.__init__",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.Ressources",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.Ressources.COLOR_SPACE",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.Ressources.EXT_G_STATE",
+        "detail": "depends on .pydeps/pypdf/_utils.deprecate_with_replacement"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: pustaka/io.write_csv (17 dependents)",
+    "source": "god-class",
+    "description": "\"pustaka/io.write_csv\" is depended upon by 17 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "pustaka/io.py",
+        "symbol": "pustaka/io.write_csv",
+        "detail": "17 symbols depend on this"
+      },
+      {
+        "symbol": "pustaka/manifest.write_manifest",
+        "detail": "depends on pustaka/io.write_csv"
+      },
+      {
+        "symbol": "scrape_archipelago_aaa/_output.write_files_manifest",
+        "detail": "depends on pustaka/io.write_csv"
+      },
+      {
+        "symbol": "scrape_archipelago_aaa/_output.write_outputs",
+        "detail": "depends on pustaka/io.write_csv"
+      },
+      {
+        "symbol": "scrape_hyphen_hyphenation/_output.write_calibre_import",
+        "detail": "depends on pustaka/io.write_csv"
+      },
+      {
+        "symbol": "scrape_hyphen_hyphenation/_output.write_files_manifest",
+        "detail": "depends on pustaka/io.write_csv"
+      },
+      {
+        "symbol": "scrape_hyphen_hyphenation/_output.write_outputs",
+        "detail": "depends on pustaka/io.write_csv"
+      },
+      {
+        "symbol": "scrape_kabe.write_outputs",
+        "detail": "depends on pustaka/io.write_csv"
+      },
+      {
+        "symbol": "scrape_kontras/_output.write_calibre_import",
+        "detail": "depends on pustaka/io.write_csv"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: pustaka/io.slugify (13 dependents)",
+    "source": "god-class",
+    "description": "\"pustaka/io.slugify\" is depended upon by 13 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "pustaka/io.py",
+        "symbol": "pustaka/io.slugify",
+        "detail": "13 symbols depend on this"
+      },
+      {
+        "symbol": "scrape_kabe._slugify",
+        "detail": "depends on pustaka/io.slugify"
+      },
+      {
+        "symbol": "scrape_kontras/_search._CardParser",
+        "detail": "depends on pustaka/io.slugify"
+      },
+      {
+        "symbol": "scrape_kontras/_search._CardParser.handle_endtag",
+        "detail": "depends on pustaka/io.slugify"
+      },
+      {
+        "symbol": "scrape_kontras/_search._fetch_detail",
+        "detail": "depends on pustaka/io.slugify"
+      },
+      {
+        "symbol": "scrape_masasilam._slugify",
+        "detail": "depends on pustaka/io.slugify"
+      },
+      {
+        "symbol": "scrape_nonviolent_conflict._manifest_record",
+        "detail": "depends on pustaka/io.slugify"
+      },
+      {
+        "symbol": "scrape_nonviolent_conflict._normalize_card",
+        "detail": "depends on pustaka/io.slugify"
+      },
+      {
+        "symbol": "scrape_nonviolent_conflict._pdf_filename",
+        "detail": "depends on pustaka/io.slugify"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: pustaka/io.write_json (13 dependents)",
+    "source": "god-class",
+    "description": "\"pustaka/io.write_json\" is depended upon by 13 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "pustaka/io.py",
+        "symbol": "pustaka/io.write_json",
+        "detail": "13 symbols depend on this"
+      },
+      {
+        "symbol": "pustaka/manifest.write_manifest",
+        "detail": "depends on pustaka/io.write_json"
+      },
+      {
+        "symbol": "scrape_archipelago_aaa/_output.write_files_manifest",
+        "detail": "depends on pustaka/io.write_json"
+      },
+      {
+        "symbol": "scrape_archipelago_aaa/_output.write_outputs",
+        "detail": "depends on pustaka/io.write_json"
+      },
+      {
+        "symbol": "scrape_hyphen_hyphenation/_output.write_files_manifest",
+        "detail": "depends on pustaka/io.write_json"
+      },
+      {
+        "symbol": "scrape_hyphen_hyphenation/_output.write_outputs",
+        "detail": "depends on pustaka/io.write_json"
+      },
+      {
+        "symbol": "scrape_kabe.write_outputs",
+        "detail": "depends on pustaka/io.write_json"
+      },
+      {
+        "symbol": "scrape_kontras/_output.write_outputs",
+        "detail": "depends on pustaka/io.write_json"
+      },
+      {
+        "symbol": "scrape_masasilam.write_books_manifest",
+        "detail": "depends on pustaka/io.write_json"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/_utils.b_ (12 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/_utils.b_\" is depended upon by 12 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_utils.py",
+        "symbol": ".pydeps/pypdf/_utils.b_",
+        "detail": "12 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_cmap.prepare_cm",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon.xfa",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.decrypt_object",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.encrypt_object",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._get_object_from_stream",
+        "detail": "depends on .pydeps/pypdf/_utils.b_"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: pustaka/progress.iter_with_progress (12 dependents)",
+    "source": "god-class",
+    "description": "\"pustaka/progress.iter_with_progress\" is depended upon by 12 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "pustaka/progress.py",
+        "symbol": "pustaka/progress.iter_with_progress",
+        "detail": "12 symbols depend on this"
+      },
+      {
+        "symbol": "scrape_books.download_covers",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      },
+      {
+        "symbol": "scrape_books.download_docs",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      },
+      {
+        "symbol": "scrape_books.scrape_books",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      },
+      {
+        "symbol": "scrape_kartini_drive.download_all",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      },
+      {
+        "symbol": "scrape_kemendikdasmen.download_pdfs",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      },
+      {
+        "symbol": "scrape_kemendikdasmen.scrape_subject_page",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      },
+      {
+        "symbol": "scrape_masasilam.scrape_books",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      },
+      {
+        "symbol": "scrape_nonviolent_conflict.download_pdfs",
+        "detail": "depends on pustaka/progress.iter_with_progress"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: pustaka/io.stable_field_order (11 dependents)",
+    "source": "god-class",
+    "description": "\"pustaka/io.stable_field_order\" is depended upon by 11 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.9309505560418733,
+    "evidence": [
+      {
+        "file": "pustaka/io.py",
+        "symbol": "pustaka/io.stable_field_order",
+        "detail": "11 symbols depend on this"
+      },
+      {
+        "symbol": "pustaka/manifest.write_manifest",
+        "detail": "depends on pustaka/io.stable_field_order"
+      },
+      {
+        "symbol": "scrape_archipelago_aaa/_output._csv_fieldnames",
+        "detail": "depends on pustaka/io.stable_field_order"
+      },
+      {
+        "symbol": "scrape_hyphen_hyphenation/_output._csv_fieldnames",
+        "detail": "depends on pustaka/io.stable_field_order"
+      },
+      {
+        "symbol": "scrape_kabe.write_outputs",
+        "detail": "depends on pustaka/io.stable_field_order"
+      },
+      {
+        "symbol": "scrape_kontras/_output.write_outputs",
+        "detail": "depends on pustaka/io.stable_field_order"
+      },
+      {
+        "symbol": "scrape_masasilam.write_books_manifest",
+        "detail": "depends on pustaka/io.stable_field_order"
+      },
+      {
+        "symbol": "scrape_masasilam.write_outputs",
+        "detail": "depends on pustaka/io.stable_field_order"
+      },
+      {
+        "symbol": "scrape_nonviolent_conflict.write_outputs",
+        "detail": "depends on pustaka/io.stable_field_order"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/_doc_common.DocumentInformation._get_text (9 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/_doc_common.DocumentInformation._get_text\" is depended upon by 9 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.7616868185797145,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_doc_common.py",
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation._get_text",
+        "detail": "9 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.author",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.creation_date",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.creator",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.modification_date",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.producer",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.subject",
+        "detail": "depends on .pydeps/pypdf/_doc_common.DocumentInformation._get_text"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/_page.PageObject.get_contents (9 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/_page.PageObject.get_contents\" is depended upon by 9 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.7616868185797145,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject.get_contents",
+        "detail": "9 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._get_inline_images",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page_writer",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.add_transformation",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.compress_content_streams",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.get_contents"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation (9 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation\" is depended upon by 9 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.7616868185797145,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/annotations/_markup_annotations.py",
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation",
+        "detail": "9 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Ellipse",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.FreeText",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Highlight",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Line",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Link",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.PolyLine",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Polygon",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Rectangle",
+        "detail": "depends on .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/_page.PageObject.replace_contents (8 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/_page.PageObject.replace_contents\" is depended upon by 8 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.6770549498486351,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject.replace_contents",
+        "detail": "8 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page_writer",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.add_transformation",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.compress_content_streams",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page",
+        "detail": "depends on .pydeps/pypdf/_page.PageObject.replace_contents"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/generic/_base.PdfObject (8 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/generic/_base.PdfObject\" is depended upon by 8 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.6770549498486351,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/generic/_base.py",
+        "symbol": ".pydeps/pypdf/generic/_base.PdfObject",
+        "detail": "8 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.BooleanObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.ByteStringObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.FloatObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.IndirectObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.NameObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.NullObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.NumberObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.TextStringObject",
+        "detail": "depends on .pydeps/pypdf/generic/_base.PdfObject"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: .pydeps/pypdf/generic/_data_structures.read_object (8 dependents)",
+    "source": "god-class",
+    "description": "\".pydeps/pypdf/generic/_data_structures.read_object\" is depended upon by 8 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.6770549498486351,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/generic/_data_structures.py",
+        "symbol": ".pydeps/pypdf/generic/_data_structures.read_object",
+        "detail": "8 symbols depend on this"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ArrayObject",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ArrayObject.read_from_stream",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ContentStream",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ContentStream._parse_content_stream",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ContentStream._read_inline_image",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.DictionaryObject",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.DictionaryObject.read_from_stream",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.read_object",
+        "detail": "depends on .pydeps/pypdf/generic/_data_structures.read_object"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter._add_object (fan-in 28, fan-out 8)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._add_object\" is a pinch point: 28 symbols call into it and it calls out to 8 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "fan-in 28 × fan-out 8 = score 224"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.__init__",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_articles_thread",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.PageAttributes.CONTENTS",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.PdfObject.get",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_object"
+      },
+      {
+        "symbol": "ArrayObject",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_object"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/filters._xobj_to_image (fan-in 7, fan-out 21)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/filters._xobj_to_image\" is a pinch point: 7 symbols call into it and it calls out to 21 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/filters.py",
+        "symbol": ".pydeps/pypdf/filters._xobj_to_image",
+        "detail": "fan-in 7 × fan-out 21 = score 147"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._get_image",
+        "detail": "calls into .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._get_inline_images",
+        "detail": "calls into .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._old_images",
+        "detail": "calls into .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.ImageFile",
+        "detail": "calls into .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.logger_warning",
+        "detail": "called by .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_xobj_image_helpers.Image.frombytes",
+        "detail": "called by .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_xobj_image_helpers.Image.open",
+        "detail": "called by .pydeps/pypdf/filters._xobj_to_image"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_xobj_image_helpers._get_imagemode",
+        "detail": "called by .pydeps/pypdf/filters._xobj_to_image"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/generic/_data_structures.read_object (fan-in 8, fan-out 16)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/generic/_data_structures.read_object\" is a pinch point: 8 symbols call into it and it calls out to 16 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/generic/_data_structures.py",
+        "symbol": ".pydeps/pypdf/generic/_data_structures.read_object",
+        "detail": "fan-in 8 × fan-out 16 = score 128"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ArrayObject",
+        "detail": "calls into .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ArrayObject.read_from_stream",
+        "detail": "calls into .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ContentStream",
+        "detail": "calls into .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ContentStream._parse_content_stream",
+        "detail": "calls into .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.ContentStream._read_inline_image",
+        "detail": "calls into .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic",
+        "detail": "called by .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.BooleanObject.read_from_stream",
+        "detail": "called by .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.IndirectObject.read_from_stream",
+        "detail": "called by .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.NameObject.read_from_stream",
+        "detail": "called by .pydeps/pypdf/generic/_data_structures.read_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.NullObject.read_from_stream",
+        "detail": "called by .pydeps/pypdf/generic/_data_structures.read_object"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject._merge_page (fan-in 4, fan-out 30)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject._merge_page\" is a pinch point: 4 symbols call into it and it calls out to 30 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page",
+        "detail": "fan-in 4 × fan-out 30 = score 120"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.merge_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.merge_transformed_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.\"PageObject\".get_contents",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._expand_mediabox",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page_writer",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_resources",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page (fan-in 6, fan-out 19)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page\" is a pinch point: 6 symbols call into it and it calls out to 19 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page",
+        "detail": "fan-in 6 × fan-out 19 = score 114"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.remove_images",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.remove_links",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.get_contents",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.indirect_reference",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.replace_contents",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.remove_objects_from_page"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/generic/_base.PdfObject (fan-in 8, fan-out 13)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/generic/_base.PdfObject\" is a pinch point: 8 symbols call into it and it calls out to 13 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/generic/_base.py",
+        "symbol": ".pydeps/pypdf/generic/_base.PdfObject",
+        "detail": "fan-in 8 × fan-out 13 = score 104"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.BooleanObject",
+        "detail": "calls into .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.ByteStringObject",
+        "detail": "calls into .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.FloatObject",
+        "detail": "calls into .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.IndirectObject",
+        "detail": "calls into .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.NameObject",
+        "detail": "calls into .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic",
+        "detail": "called by .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.PdfObject._reference_clone",
+        "detail": "called by .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.PdfObject.clone",
+        "detail": "called by .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.PdfObject.get_object",
+        "detail": "called by .pydeps/pypdf/generic/_base.PdfObject"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.PdfObject.hash_value",
+        "detail": "called by .pydeps/pypdf/generic/_base.PdfObject"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter.merge (fan-in 3, fan-out 29)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter.merge\" is a pinch point: 3 symbols call into it and it calls out to 29 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.merge",
+        "detail": "fan-in 3 × fan-out 29 = score 87"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.append",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.pages",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._create_stream",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._get_filtered_outline",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.merge"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject._merge_page_writer (fan-in 3, fan-out 27)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject._merge_page_writer\" is a pinch point: 3 symbols call into it and it calls out to 27 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page_writer",
+        "detail": "fan-in 3 × fan-out 27 = score 81"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.\"PageObject\".get_contents",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._expand_mediabox",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_resources",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.get_contents",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_page_writer"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination (fan-in 5, fan-out 16)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination\" is a pinch point: 5 symbols call into it and it calls out to 16 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination",
+        "detail": "fan-in 5 × fan-out 16 = score 80"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item_dict",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.get_outline_root",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.TreeObject, IndirectObject.get_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_doc_common.PdfDocCommon._flatten (fan-in 6, fan-out 13)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_doc_common.PdfDocCommon._flatten\" is a pinch point: 6 symbols call into it and it calls out to 13 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_doc_common.py",
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._flatten",
+        "detail": "fan-in 6 × fan-out 13 = score 78"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._flatten",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon.get_num_pages",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon.get_page",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.Dict[str.items",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._flatten",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.update",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.PageAttributes.CROPBOX",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._flatten"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter.add_outline_item (fan-in 4, fan-out 18)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter.add_outline_item\" is a pinch point: 4 symbols call into it and it calls out to 18 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item",
+        "detail": "fan-in 4 × fan-out 18 = score 72"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.merge",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.logger_warning",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.add_outline_item"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject._extract_text (fan-in 4, fan-out 15)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject._extract_text\" is a pinch point: 4 symbols call into it and it calls out to 15 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject._extract_text",
+        "detail": "fan-in 4 × fan-out 15 = score 60"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.extract_text",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.extract_xform_text",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_cmap.build_char_map",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.extract_xform_text",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_text_extraction.crlf_space_check",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._extract_text"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_text_extraction.handle_tj",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._extract_text"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter._update_field_annotation (fan-in 3, fan-out 20)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._update_field_annotation\" is a pinch point: 3 symbols call into it and it calls out to 20 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._update_field_annotation",
+        "detail": "fan-in 3 × fan-out 20 = score 60"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_cmap.build_char_map_from_dict",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.logger_warning",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.AnnotationDictionaryAttributes.AP",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._update_field_annotation"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: pustaka/pdf.embed_pdf_metadata (fan-in 7, fan-out 8)",
+    "source": "hotspots",
+    "description": "\"pustaka/pdf.embed_pdf_metadata\" is a pinch point: 7 symbols call into it and it calls out to 8 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "pustaka/pdf.py",
+        "symbol": "pustaka/pdf.embed_pdf_metadata",
+        "detail": "fan-in 7 × fan-out 8 = score 56"
+      },
+      {
+        "symbol": "scrape_archipelago_aaa/_download._embed_pdf",
+        "detail": "calls into pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": "scrape_hyphen_hyphenation/_download._embed_pdf",
+        "detail": "calls into pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": "scrape_kontras/_download._embed",
+        "detail": "calls into pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": "scrape_nonviolent_conflict._embed_metadata",
+        "detail": "calls into pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": "scrape_perempuan._embed_metadata",
+        "detail": "calls into pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_metadata",
+        "detail": "called by pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_page",
+        "detail": "called by pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.write",
+        "detail": "called by pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": "FileNotFoundError",
+        "detail": "called by pustaka/pdf.embed_pdf_metadata"
+      },
+      {
+        "symbol": "pustaka",
+        "detail": "called by pustaka/pdf.embed_pdf_metadata"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter.get_outline_root (fan-in 6, fan-out 9)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter.get_outline_root\" is a pinch point: 6 symbols call into it and it calls out to 9 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.get_outline_root",
+        "detail": "fan-in 6 × fan-out 9 = score 54"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_outline_item_destination",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.find_outline_item",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._replace_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.Core.OUTLINES",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.IndirectObject.get_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.get_outline_root"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation (fan-in 9, fan-out 6)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation\" is a pinch point: 9 symbols call into it and it calls out to 6 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/annotations/_markup_annotations.py",
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation",
+        "detail": "fan-in 9 × fan-out 6 = score 54"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Ellipse",
+        "detail": "calls into .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.FreeText",
+        "detail": "calls into .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Highlight",
+        "detail": "calls into .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Line",
+        "detail": "calls into .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.Link",
+        "detail": "calls into .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations",
+        "detail": "called by .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": ".pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation.__init__",
+        "detail": "called by .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": "ABC",
+        "detail": "called by .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": "AnnotationDictionary",
+        "detail": "called by .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      },
+      {
+        "symbol": "NameObject",
+        "detail": "called by .pydeps/pypdf/annotations/_markup_annotations.MarkupAnnotation"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values (fan-in 3, fan-out 17)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values\" is a pinch point: 3 symbols call into it and it calls out to 17 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values",
+        "detail": "fan-in 3 × fan-out 17 = score 51"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.logger_warning",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._update_field_annotation",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.set_need_appearances_writer",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter.update_page_form_field_values"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject.create_blank_page (fan-in 4, fan-out 12)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject.create_blank_page\" is a pinch point: 4 symbols call into it and it calls out to 12 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject.create_blank_page",
+        "detail": "fan-in 4 × fan-out 12 = score 48"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_blank_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.insert_blank_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.__setitem__",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_protocols.PdfCommonDocProtocol.pages",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.PageAttributes.MEDIABOX",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.create_blank_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.PageAttributes.PARENT",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.create_blank_page"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_encryption.CryptFilter.encrypt_object (fan-in 3, fan-out 15)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_encryption.CryptFilter.encrypt_object\" is a pinch point: 3 symbols call into it and it calls out to 15 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_encryption.py",
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.encrypt_object",
+        "detail": "fan-in 3 × fan-out 15 = score 45"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter",
+        "detail": "calls into .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter",
+        "detail": "calls into .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.encrypt_object",
+        "detail": "calls into .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.encrypt_object",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.b_",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.ArrayObject._data",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.ArrayObject.get_encoded_bytes",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.encrypt_object"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_merger.PdfMerger.merge (fan-in 3, fan-out 15)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_merger.PdfMerger.merge\" is a pinch point: 3 symbols call into it and it calls out to 15 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_merger.py",
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger.merge",
+        "detail": "fan-in 3 × fan-out 15 = score 45"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger",
+        "detail": "calls into .pydeps/pypdf/_merger.PdfMerger.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger",
+        "detail": "calls into .pydeps/pypdf/_merger.PdfMerger.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger.append",
+        "detail": "calls into .pydeps/pypdf/_merger.PdfMerger.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger._associate_dests_to_pages",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger._associate_outline_items_to_pages",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger._create_stream",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger.merge"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger._trim_dests",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger.merge"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream (fan-in 4, fan-out 11)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream\" is a pinch point: 4 symbols call into it and it calls out to 11 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_reader.py",
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream",
+        "detail": "fan-in 4 × fan-out 11 = score 44"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_xref",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.convert_to_int",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_xref_subsections",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.cache_indirect_object",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.read_object_header",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page (fan-in 3, fan-out 14)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page\" is a pinch point: 3 symbols call into it and it calls out to 14 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_merger.py",
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page",
+        "detail": "fan-in 3 × fan-out 14 = score 42"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger",
+        "detail": "calls into .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger",
+        "detail": "calls into .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger.PdfMerger._write_outline",
+        "detail": "calls into .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_merger._MergedPage.id",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.GoToActionArguments.D",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.GoToActionArguments.S",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.TypArguments.BOTTOM",
+        "detail": "called by .pydeps/pypdf/_merger.PdfMerger._write_outline_item_on_page"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject._merge_resources (fan-in 4, fan-out 10)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject._merge_resources\" is a pinch point: 4 symbols call into it and it calls out to 10 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_resources",
+        "detail": "fan-in 4 × fan-out 10 = score 40"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page_writer",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.DictionaryObject.clear",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.DictionaryObject.get",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.DictionaryObject.items",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_resources"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.DictionaryObject.raw_get",
+        "detail": "called by .pydeps/pypdf/_page.PageObject._merge_resources"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject.replace_contents (fan-in 8, fan-out 5)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject.replace_contents\" is a pinch point: 8 symbols call into it and it calls out to 5 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject.replace_contents",
+        "detail": "fan-in 8 × fan-out 5 = score 40"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page_writer",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.add_transformation",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.PageAttributes.CONTENTS",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": "ArrayObject",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": "NameObject",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.replace_contents"
+      },
+      {
+        "symbol": "NullObject",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.replace_contents"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_reader.PdfReader.read_object_header (fan-in 5, fan-out 8)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_reader.PdfReader.read_object_header\" is a pinch point: 5 symbols call into it and it calls out to 8 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_reader.py",
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.read_object_header",
+        "detail": "fan-in 5 × fan-out 8 = score 40"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.get_object",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.read",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.StreamType.read",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.StreamType.seek",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.logger_warning",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.read_non_whitespace",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read_object_header"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter._add_page (fan-in 4, fan-out 10)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._add_page\" is a pinch point: 4 symbols call into it and it calls out to 10 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._add_page",
+        "detail": "fan-in 4 × fan-out 10 = score 40"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.add_page",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.insert_page",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.indirect_reference",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils._get_max_pdf_version_header",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.get_object",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_page"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.PagesAttributes.COUNT",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._add_page"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_encryption.CryptFilter.decrypt_object (fan-in 3, fan-out 13)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_encryption.CryptFilter.decrypt_object\" is a pinch point: 3 symbols call into it and it calls out to 13 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_encryption.py",
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.decrypt_object",
+        "detail": "fan-in 3 × fan-out 13 = score 39"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter",
+        "detail": "calls into .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter",
+        "detail": "calls into .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.decrypt_object",
+        "detail": "calls into .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_encryption.CryptFilter.decrypt_object",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.b_",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.PdfObject._data",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.PdfObject.items",
+        "detail": "called by .pydeps/pypdf/_encryption.CryptFilter.decrypt_object"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter._replace_object (fan-in 3, fan-out 13)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._replace_object\" is a pinch point: 3 symbols call into it and it calls out to 13 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._replace_object",
+        "detail": "fan-in 3 × fan-out 13 = score 39"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.get_outline_root",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.PdfObject.clone",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.BooleanObject.clone",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.ByteStringObject.clone",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_base.FloatObject.clone",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._replace_object"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter._write_trailer (fan-in 3, fan-out 13)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._write_trailer\" is a pinch point: 3 symbols call into it and it calls out to 13 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._write_trailer",
+        "detail": "fan-in 3 × fan-out 13 = score 39"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.write_stream",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_utils.StreamType.write",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.TrailerKeys.ENCRYPT",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.TrailerKeys.ID",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.TrailerKeys.INFO",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._write_trailer"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__ (fan-in 3, fan-out 13)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__\" is a pinch point: 3 symbols call into it and it calls out to 13 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/generic/_viewerpref.py",
+        "symbol": ".pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__",
+        "detail": "fan-in 3 × fan-out 13 = score 39"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_viewerpref.ViewerPreferences",
+        "detail": "calls into .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_viewerpref.ViewerPreferences",
+        "detail": "calls into .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__",
+        "detail": "calls into .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic",
+        "detail": "called by .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.DictionaryObject.__new__",
+        "detail": "called by .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__",
+        "detail": "called by .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_viewerpref.ViewerPreferences._get_arr",
+        "detail": "called by .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_viewerpref.ViewerPreferences._get_bool",
+        "detail": "called by .pydeps/pypdf/generic/_viewerpref.ViewerPreferences.__new__"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_doc_common.PdfDocCommon._build_field (fan-in 3, fan-out 12)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_doc_common.PdfDocCommon._build_field\" is a pinch point: 3 symbols call into it and it calls out to 12 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_doc_common.py",
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._build_field",
+        "detail": "fan-in 3 × fan-out 12 = score 36"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon.get_fields",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._check_kids",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._get_qualified_field_name",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._write_field",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      },
+      {
+        "symbol": ".pydeps/pypdf/constants.FieldDictionaryAttributes.FT",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._build_field"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject.get_contents (fan-in 9, fan-out 4)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject.get_contents\" is a pinch point: 9 symbols call into it and it calls out to 4 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject.get_contents",
+        "detail": "fan-in 9 × fan-out 4 = score 36"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._get_inline_images",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject._merge_page_writer",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": "ContentStream",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": "IndirectObject",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.get_contents"
+      },
+      {
+        "symbol": "NullObject",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.get_contents"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers (fan-in 3, fan-out 12)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers\" is a pinch point: 3 symbols call into it and it calls out to 12 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_reader.py",
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers",
+        "detail": "fan-in 3 × fan-out 12 = score 36"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.read",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_pdf15_xref_stream",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_xref",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._read_xref_other_error",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._rebuild_xref_table",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader._read_xref_tables_and_trailers"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_reader.PdfReader.read (fan-in 3, fan-out 12)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_reader.PdfReader.read\" is a pinch point: 3 symbols call into it and it calls out to 12 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_reader.py",
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.read",
+        "detail": "fan-in 3 × fan-out 12 = score 36"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.__init__",
+        "detail": "calls into .pydeps/pypdf/_reader.PdfReader.read"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._basic_validation",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._find_eof_marker",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._find_startxref_pos",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._get_xref_issues",
+        "detail": "called by .pydeps/pypdf/_reader.PdfReader.read"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline (fan-in 4, fan-out 9)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._get_filtered_outline\" is a pinch point: 4 symbols call into it and it calls out to 9 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._get_filtered_outline",
+        "detail": "fan-in 4 × fan-out 9 = score 36"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._get_filtered_outline",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.merge",
+        "detail": "calls into .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_reader.PdfReader._build_outline_item",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._get_cloned_page",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._get_filtered_outline",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.DictionaryObject.get",
+        "detail": "called by .pydeps/pypdf/_writer.PdfWriter._get_filtered_outline"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_doc_common.DocumentInformation.__init__ (fan-in 5, fan-out 7)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_doc_common.DocumentInformation.__init__\" is a pinch point: 5 symbols call into it and it calls out to 7 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_doc_common.py",
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.__init__",
+        "detail": "fan-in 5 × fan-out 7 = score 35"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation",
+        "detail": "calls into .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation",
+        "detail": "calls into .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.__init__",
+        "detail": "calls into .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.__init__",
+        "detail": "calls into .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.__init__",
+        "detail": "called by .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.__init__",
+        "detail": "called by .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.DictionaryObject.__init__",
+        "detail": "called by .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.StreamObject.__init__",
+        "detail": "called by .pydeps/pypdf/_doc_common.DocumentInformation.__init__"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations (fan-in 5, fan-out 7)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations\" is a pinch point: 5 symbols call into it and it calls out to 7 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_doc_common.py",
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations",
+        "detail": "fan-in 5 × fan-out 7 = score 35"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._get_outline",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon.named_destinations",
+        "detail": "calls into .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._build_destination",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.TreeObject.items",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      },
+      {
+        "symbol": "ArrayObject",
+        "detail": "called by .pydeps/pypdf/_doc_common.PdfDocCommon._get_named_destinations"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: .pydeps/pypdf/_page.PageObject.__init__ (fan-in 5, fan-out 7)",
+    "source": "hotspots",
+    "description": "\".pydeps/pypdf/_page.PageObject.__init__\" is a pinch point: 5 symbols call into it and it calls out to 7 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject.__init__",
+        "detail": "fan-in 5 × fan-out 7 = score 35"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.__init__",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.__init__",
+        "detail": "calls into .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_doc_common.DocumentInformation.__init__",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/_page.PageObject.__init__",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic.DictionaryObject.__init__",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.__init__"
+      },
+      {
+        "symbol": ".pydeps/pypdf/generic/_data_structures.StreamObject.__init__",
+        "detail": "called by .pydeps/pypdf/_page.PageObject.__init__"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/filters._xobj_to_image (40)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/filters._xobj_to_image\" has a cyclomatic complexity of 40 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/filters.py",
+        "symbol": ".pydeps/pypdf/filters._xobj_to_image",
+        "detail": "cyclomatic complexity 40 at line 721"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_writer.PdfWriter.merge (33)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter.merge\" has a cyclomatic complexity of 33 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter.merge",
+        "detail": "cyclomatic complexity 33 at line 2309"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/generic/_data_structures.DictionaryObject._clone (33)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/generic/_data_structures.DictionaryObject._clone\" has a cyclomatic complexity of 33 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/generic/_data_structures.py",
+        "symbol": ".pydeps/pypdf/generic/_data_structures.DictionaryObject._clone",
+        "detail": "cyclomatic complexity 33 at line 254"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_page.PageObject._extract_text (31)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_page.PageObject._extract_text\" has a cyclomatic complexity of 31 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_page.py",
+        "symbol": ".pydeps/pypdf/_page.PageObject._extract_text",
+        "detail": "cyclomatic complexity 31 at line 1551"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_text_extraction/__init__.crlf_space_check (31)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_text_extraction/__init__.crlf_space_check\" has a cyclomatic complexity of 31 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_text_extraction/__init__.py",
+        "symbol": ".pydeps/pypdf/_text_extraction/__init__.crlf_space_check",
+        "detail": "cyclomatic complexity 31 at line 89"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_text_extraction/_layout_mode/_fixed_width_page.recurs_to_target_op (31)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_text_extraction/_layout_mode/_fixed_width_page.recurs_to_target_op\" has a cyclomatic complexity of 31 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_text_extraction/_layout_mode/_fixed_width_page.py",
+        "symbol": ".pydeps/pypdf/_text_extraction/_layout_mode/_fixed_width_page.recurs_to_target_op",
+        "detail": "cyclomatic complexity 31 at line 67"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_xobj_image_helpers._handle_flate (30)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_xobj_image_helpers._handle_flate\" has a cyclomatic complexity of 30 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_xobj_image_helpers.py",
+        "symbol": ".pydeps/pypdf/_xobj_image_helpers._handle_flate",
+        "detail": "cyclomatic complexity 30 at line 128"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/generic/_data_structures.DictionaryObject.read_from_stream (30)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/generic/_data_structures.DictionaryObject.read_from_stream\" has a cyclomatic complexity of 30 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/generic/_data_structures.py",
+        "symbol": ".pydeps/pypdf/generic/_data_structures.DictionaryObject.read_from_stream",
+        "detail": "cyclomatic complexity 30 at line 454"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_reader.PdfReader.get_object (29)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_reader.PdfReader.get_object\" has a cyclomatic complexity of 29 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_reader.py",
+        "symbol": ".pydeps/pypdf/_reader.PdfReader.get_object",
+        "detail": "cyclomatic complexity 29 at line 346"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: scrape_books.download_docs (29)",
+    "source": "complexity-outliers",
+    "description": "\"scrape_books.download_docs\" has a cyclomatic complexity of 29 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "scrape_books.py",
+        "symbol": "scrape_books.download_docs",
+        "detail": "cyclomatic complexity 29 at line 313"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: scrape_kemendikdasmen.scrape_subject_page (29)",
+    "source": "complexity-outliers",
+    "description": "\"scrape_kemendikdasmen.scrape_subject_page\" has a cyclomatic complexity of 29 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "scrape_kemendikdasmen.py",
+        "symbol": "scrape_kemendikdasmen.scrape_subject_page",
+        "detail": "cyclomatic complexity 29 at line 265"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_text_extraction/__init__.handle_tj (28)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_text_extraction/__init__.handle_tj\" has a cyclomatic complexity of 28 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_text_extraction/__init__.py",
+        "symbol": ".pydeps/pypdf/_text_extraction/__init__.handle_tj",
+        "detail": "cyclomatic complexity 28 at line 204"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: scrape_nonviolent_conflict._card_metadata (27)",
+    "source": "complexity-outliers",
+    "description": "\"scrape_nonviolent_conflict._card_metadata\" has a cyclomatic complexity of 27 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "scrape_nonviolent_conflict.py",
+        "symbol": "scrape_nonviolent_conflict._card_metadata",
+        "detail": "cyclomatic complexity 27 at line 163"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: scrape_pussinbed._fetch_prismic_collections (27)",
+    "source": "complexity-outliers",
+    "description": "\"scrape_pussinbed._fetch_prismic_collections\" has a cyclomatic complexity of 27 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "scrape_pussinbed.py",
+        "symbol": "scrape_pussinbed._fetch_prismic_collections",
+        "detail": "cyclomatic complexity 27 at line 156"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: .pydeps/pypdf/_writer.PdfWriter._update_field_annotation (24)",
+    "source": "complexity-outliers",
+    "description": "\".pydeps/pypdf/_writer.PdfWriter._update_field_annotation\" has a cyclomatic complexity of 24 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": ".pydeps/pypdf/_writer.py",
+        "symbol": ".pydeps/pypdf/_writer.PdfWriter._update_field_annotation",
+        "detail": "cyclomatic complexity 24 at line 750"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  }
+]

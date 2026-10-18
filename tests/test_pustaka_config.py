@@ -37,7 +37,6 @@ SOURCES_IN_README = [
     "api_kartini",
     "pussinbed",
     "pustaka_agraria",
-    "pustaka_budaya",
 ]
 
 

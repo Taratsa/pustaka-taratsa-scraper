@@ -1,0 +1,72 @@
+{
+  "snapshot_id": "sha256:356c2c66f5fd71e825d262a1c570270a68b218bfffb5479e2ce7a2ef02ce6c90",
+  "enola_version": "0.3.13",
+  "extractor_version": "v193",
+  "generated_at": "2026-09-08T19:49:57Z",
+  "duration": "1m26.407263583s",
+  "repo_path": "/Users/sf/Documents/workspaces/pustaka-taratsa-scraper",
+  "git": {
+    "ref": "main",
+    "commit": "7b5bbb1191ca37c114ff04844a35ef6cc30ffa63",
+    "dirty": true,
+    "remote": "github.com/taratsa/pustaka-taratsa-scraper"
+  },
+  "extractors": [
+    "python"
+  ],
+  "explainers": [
+    "cycles",
+    "layers",
+    "crossrepo",
+    "coverage",
+    "unused-routes",
+    "god-class",
+    "hotspots",
+    "dependency-depth",
+    "exported-surface",
+    "complexity-outliers",
+    "intent"
+  ],
+  "renderers": [
+    "llm_context"
+  ],
+  "config_hash": "sha256:3f69b5a0531b1ea2d5616a9c077686532e0780987d59dadc5709e70a8520a13c",
+  "ignore_glob_hash": "sha256:6c8ab920fae7ea8eb82f27f3fae7cf5529afa6ab70db3bf45295696891fc0c5e",
+  "output_hashes": {
+    "facts.jsonl": "sha256:cfd79ce2a3374b747e788dc4f6dc6f1076ed1d0d2645895a7a45e8b6b95ec38a",
+    "insights.json": "sha256:7fd7666bdc45ae21b34d42a7511b0b84f5385db7c874f1390b75c9ff770e95f2",
+    "llm_context.md": "sha256:b441c732e61ff5c86ccc79db6e0c5afd324dbc3f6364f8217089dd68e7ece6c9"
+  },
+  "fact_count": 2096,
+  "insight_count": 68,
+  "quality": {
+    "files_seen": 6738,
+    "files_parsed": 89,
+    "files_skipped": 20,
+    "dirs_skipped": 12,
+    "skipped_sample": [
+      ".git/ (glob: **/.git/**)",
+      ".kilo/node_modules/ (glob: **/node_modules/**)",
+      ".pytest_cache/ (glob: **/.pytest_cache/**)",
+      ".venv/ (glob: **/.venv/**)",
+      "__pycache__/ (glob: **/__pycache__/**)",
+      "node_modules/ (glob: **/node_modules/**)",
+      "pustaka/__pycache__/ (glob: **/__pycache__/**)",
+      "scrape_archipelago_aaa/__pycache__/ (glob: **/__pycache__/**)",
+      "scrape_hyphen_hyphenation/__pycache__/ (glob: **/__pycache__/**)",
+      "scrape_kontras/__pycache__/ (glob: **/__pycache__/**)",
+      "scrape_pustaka_budaya/__pycache__/ (glob: **/__pycache__/**)",
+      "tests/__init__.py (glob: **/tests/**/*.py)",
+      "tests/__pycache__/ (glob: **/__pycache__/**)",
+      "tests/test_logging_migration.py (glob: **/test_*.py)",
+      "tests/test_pdf_metadata_embed.py (glob: **/test_*.py)",
+      "tests/test_progress_wired.py (glob: **/test_*.py)",
+      "tests/test_pustaka_config.py (glob: **/test_*.py)",
+      "tests/test_pustaka_epub.py (glob: **/test_*.py)",
+      "tests/test_pustaka_http.py (glob: **/test_*.py)",
+      "tests/test_pustaka_io.py (glob: **/test_*.py)"
+    ],
+    "parse_errors": 0,
+    "heuristic_insights": 68
+  }
+}
