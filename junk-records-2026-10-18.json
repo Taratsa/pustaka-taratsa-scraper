@@ -1,0 +1,26 @@
+{
+  "generated": "2026-10-18",
+  "reason": "Diagnostic bisect leftovers. During root-cause analysis of the non-ASCII metadata upload bug, each successful test upload created a real book record on old-pustaka.taratsa.id. 29 junk records total.",
+  "keep": {
+    "7521": "Perempuan, Komune, dan Sosialisme Baru — correct author 'Abdullah Ocalan' + publisher 'Legerin Indonesia'. This is the legitimate SEA record."
+  },
+  "junk_ids": [
+    7501, 7502, 7503,
+    7504, 7505, 7506, 7507, 7508, 7509,
+    7510, 7511, 7512, 7513, 7514,
+    7515, 7516, 7517, 7518, 7519, 7520,
+    7522, 7523, 7524, 7525, 7526, 7527,
+    7531, 7532, 7533, 7534, 7535, 7536
+  ],
+  "junk_by_kind": {
+    "temp_filename_titles": [7501, 7502, 7503],
+    "title_Unknown": [7510, 7511, 7512, 7513, 7514, 7522, 7523, 7534, 7535],
+    "duplicate_Perempuan_Komune": [
+      7504, 7505, 7506, 7507, 7508, 7509,
+      7515, 7516, 7517, 7518, 7519, 7520,
+      7524, 7525, 7526, 7527, 7531, 7532, 7533, 7536
+    ]
+  },
+  "deletion_blocked_because": "The authenticated account is 'hermes', which has no admin role. /admin/* returns bare 403 (Cloudflare challenge, not a login page) and no delete affordance is rendered on book pages. /book/{id}/delete exists but is GET-only (POST returns 405).",
+  "to_delete": "Log in as an admin user at https://old-pustaka.taratsa.id/ and delete each id above, or grant the hermes account admin and re-run. Verify 7521 is kept."
+}

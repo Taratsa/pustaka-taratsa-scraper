@@ -256,6 +256,24 @@ def upload(
     return out
 
 
+def upload_location(out: Dict[str, Any]) -> str:
+    """Return the post-upload redirect path, or "" when the upload failed.
+
+    calibre-web answers a *successful* upload with HTTP 200 and
+    ``{"location": "/book/<id>/"}``. A bounced upload answers HTTP 200 with
+    ``{"location": "/"}`` and no error. Callers that only check the status
+    code treat both as success — that is what let 29 duplicate records
+    accumulate during the 2026-10-18 metadata bisect, because every test
+    upload returned 200 and was recorded as done. Always route through
+    this helper and treat "/" as failure.
+    """
+    body = out.get("body")
+    if out.get("http") != 200 or not isinstance(body, dict):
+        return ""
+    loc = (body.get("location") or "").strip()
+    return "" if loc.strip("/") == "" else loc
+
+
 def verify(s: requests.Session, title: str, author: str = "") -> bool:
     try:
         return already_has_format(check(s, title))
@@ -435,9 +453,12 @@ def main() -> int:
                 if tmp_path and os.path.exists(tmp_path):
                     os.unlink(tmp_path)
             csrf_used += 1
-            loc = (res.get("body") or {}).get("location", "") if isinstance(res.get("body"), dict) else ""
+            # upload_location() collapses HTTP 200 + {"location": "/"} to
+            # "" — a bounced upload, not a success. Checking only the status
+            # code is what created 29 duplicate records on 2026-10-18.
+            loc = upload_location(res)
 
-            if res["http"] == 200 and loc and loc != "/":
+            if loc:
                 time.sleep(args.sleep_s)
                 if verify(s, title, author):
                     LOG.info("[%d/%d] UPLOADED %s -> %s", i, len(pending), title[:55], loc)
