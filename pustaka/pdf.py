@@ -125,9 +125,17 @@ def build_xmp_packet(
         "\n      </dc:creator>"
         "\n      <dc:subject>"
         "\n        <rdf:Bag>"
-        "\n          <rdf:li>" + esc(keywords) + "</rdf:li>"
+        "\n          <rdf:li>" + esc(subject) + "</rdf:li>"
         "\n        </rdf:Bag>"
         "\n      </dc:subject>"
+        # `dc:subject` used to be written from `keywords`, so every caller
+        # passing `subject=` had it silently dropped while the keyword list
+        # masqueraded as the subject. Keywords get their own bag.
+        "\n      <dc:keywords>"
+        "\n        <rdf:Bag>"
+        "\n          <rdf:li>" + esc(keywords) + "</rdf:li>"
+        "\n        </rdf:Bag>"
+        "\n      </dc:keywords>"
         f"{description_block}{publisher_block}{date_block}"
         "\n    </rdf:Description>"
         "\n  </rdf:RDF>"
