@@ -1,0 +1,270 @@
+{
+  "delete": "the HIGHER book id of each pair (the duplicate)",
+  "duplicate_count": 42,
+  "duplicate_ids": [
+    7727,
+    7729,
+    7730,
+    7732,
+    7734,
+    7735,
+    7737,
+    7739,
+    7741,
+    7743,
+    7744,
+    7746,
+    7747,
+    7749,
+    7750,
+    7752,
+    7753,
+    7755,
+    7757,
+    7758,
+    7760,
+    7761,
+    7763,
+    7764,
+    7766,
+    7767,
+    7768,
+    7769,
+    7770,
+    7772,
+    7773,
+    7775,
+    7776,
+    7777,
+    7778,
+    7779,
+    7780,
+    7782,
+    7842,
+    7843,
+    7844,
+    7845
+  ],
+  "generated": "2026-10-19",
+  "keep": "the LOWER book id of each pair (the first upload)",
+  "needs": "admin session; the hermes account has no delete route",
+  "original_ids": [
+    7555,
+    7609,
+    7611,
+    7612,
+    7614,
+    7616,
+    7617,
+    7619,
+    7620,
+    7622,
+    7623,
+    7625,
+    7627,
+    7629,
+    7630,
+    7631,
+    7633,
+    7635,
+    7637,
+    7638,
+    7640,
+    7641,
+    7642,
+    7643,
+    7645,
+    7647,
+    7648,
+    7649,
+    7650,
+    7652,
+    7653,
+    7659,
+    7661,
+    7663,
+    7666,
+    7668,
+    7670,
+    7673,
+    7675,
+    7677,
+    7736,
+    7791
+  ],
+  "pairs": {
+    "kabe": {
+      "abu.epub": [
+        7555,
+        7842
+      ],
+      "intel.epub": [
+        7641,
+        7843
+      ],
+      "perjalanan.epub": [
+        7736,
+        7844
+      ],
+      "renungan-tentang-andr-malraux-dari-seorang-pengagum-jauh.epub": [
+        7791,
+        7845
+      ]
+    },
+    "masasilam": {
+      "101-tuan-kalangan-dan-radin-bungsu.epub": [
+        7609,
+        7727
+      ],
+      "102-naar-de-republiek-indonesia.epub": [
+        7611,
+        7729
+      ],
+      "110-hikayat-panja-tanderan.epub": [
+        7612,
+        7730
+      ],
+      "119-pengertian-yang-tiada-dimengerti.epub": [
+        7614,
+        7732
+      ],
+      "120-the-belle-of-menado.epub": [
+        7616,
+        7734
+      ],
+      "121-hikayat-perang-di-edi-pada-bulan-mei-1889.epub": [
+        7617,
+        7735
+      ],
+      "126-rencong-aceh.epub": [
+        7619,
+        7737
+      ],
+      "132-pendekar-selat-malaka.epub": [
+        7620,
+        7739
+      ],
+      "134-kokki-bitja.epub": [
+        7622,
+        7741
+      ],
+      "151-cut-halimah.epub": [
+        7623,
+        7743
+      ],
+      "162-hikayat-sultan-aceh-marhum.epub": [
+        7625,
+        7744
+      ],
+      "166-kehasilan-indonesia-yang-diangkat-ke-tanah-belanda-tiap-tiap-tahun-yaitu-500-000-000.epub": [
+        7627,
+        7746
+      ],
+      "176-awal-dan-mira.epub": [
+        7629,
+        7747
+      ],
+      "180-marsinah.epub": [
+        7630,
+        7749
+      ],
+      "202-marxisme-sebagai-ilmu.epub": [
+        7631,
+        7750
+      ],
+      "226-aliarcham.epub": [
+        7633,
+        7752
+      ],
+      "229-blokhuis-benteng.epub": [
+        7635,
+        7753
+      ],
+      "232-sejarah-gerakan-buruh-indonesia.epub": [
+        7637,
+        7755
+      ],
+      "234-kobarkan-semangat-banteng.epub": [
+        7638,
+        7757
+      ],
+      "237-tentang-sastra-dan-seni.epub": [
+        7640,
+        7758
+      ],
+      "239-dorong-maju.epub": [
+        7642,
+        7760
+      ],
+      "279-situasi-1954.epub": [
+        7643,
+        7761
+      ],
+      "283-ada-krisis-dalam-kesusasteraan-indonesia-modern.epub": [
+        7645,
+        7763
+      ],
+      "284-krisis-h-b-jassin.epub": [
+        7647,
+        7764
+      ],
+      "285-simposion-fakultet-sastera.epub": [
+        7648,
+        7766
+      ],
+      "296-kaum-tani-mengganyang-setan-setan-desa.epub": [
+        7649,
+        7767
+      ],
+      "309-pramoedya-ananta-toer.epub": [
+        7650,
+        7768
+      ],
+      "313-si-sapar.epub": [
+        7652,
+        7769
+      ],
+      "315-kami-tahu-kemana-seni-lukis-indonesia-akan-kami-bawa.epub": [
+        7653,
+        7770
+      ],
+      "325-sinar-mata-penuh-harapan.epub": [
+        7659,
+        7772
+      ],
+      "332-subur-subur-suburlah-pki.epub": [
+        7661,
+        7773
+      ],
+      "333-tahun-yang-tak-pernah-berakhir.epub": [
+        7663,
+        7775
+      ],
+      "82-habis-gelap-terbitlah-terang.epub": [
+        7666,
+        7776
+      ],
+      "85-max-havelaar.epub": [
+        7668,
+        7777
+      ],
+      "89-madilog.epub": [
+        7670,
+        7778
+      ],
+      "93-dari-kebangunan-nasional-sampai-proklamasi-kemerdekaan.epub": [
+        7673,
+        7779
+      ],
+      "95-di-bawah-bendera-revolusi.epub": [
+        7675,
+        7780
+      ],
+      "99-nona-kulit-kucing.epub": [
+        7677,
+        7782
+      ]
+    }
+  },
+  "reason": "upload_sea.py verified uploads against the check API's fuzzy top-10 results[] instead of the record itself, so freshly uploaded books came back exact_match=false. The retry pass re-uploaded them and calibre-web accepted the second copy as a distinct record. Fixed by book_has_format(), which reads formats off /book/<id>/."
+}

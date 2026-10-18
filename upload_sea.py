@@ -31,7 +31,7 @@ import tempfile
 import time
 import unicodedata
 import zipfile
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 import requests
 
@@ -190,18 +190,55 @@ class TransientCheckError(RuntimeError):
     """
 
 
-def check(s: requests.Session, title: str) -> Dict[str, Any]:
+_FMT_URL_RE = re.compile(r"/read/(\d+)/([a-z0-9]+)")
+
+
+def book_has_format(
+    s: requests.Session, book_id: int, fmt: str = "epub"
+) -> bool:
+    """Ask the book page whether *this record* carries ``fmt``.
+
+    Ground truth. The check API cannot be trusted for this in either
+    direction, verified 2026-10-19:
+
+    * ``results[]`` is a fuzzy top-10, so it reports ``exact_match=False``
+      for the very books we just uploaded, and both our pre-fix and
+      post-fix verifiers called those uploads UNVERIFIED — which is what
+      caused a second copy of 38 masasilam books.
+    * top-level ``exact_match=True`` for "Madilog" resolves to a *different*
+      book that already carried the format, so trusting it would have
+      skipped a genuine upload.
+
+    The page under ``/book/<id>/`` lists real formats, and the id is unique.
+    """
+    try:
+        r = s.get(f"{BASE}/book/{book_id}/", timeout=30)
+    except requests.RequestException as exc:
+        LOG.warning("book page %s failed: %s", book_id, exc)
+        return False
+    if r.status_code != 200:
+        return False
+    return any(
+        bid == str(book_id) and ext.lower() == fmt.lower()
+        for bid, ext in _FMT_URL_RE.findall(r.text)
+    )
+
+
+def check(s: requests.Session, title: str, fmt: str = "epub") -> Dict[str, Any]:
     """Format-aware dedupe check. Raises on auth failure.
+
+    ``fmt`` is the format we are about to upload, so ``has_format`` in the
+    response means "this exact title already carries *this* format". A book
+    that exists as EPUB is not a reason to skip a PDF upload and vice versa.
 
     NOTE: ``author`` is deliberately NOT sent. This instance's
     /api/webhook/check 500s on any non-empty ``author`` value (verified
     2026-10-18: ASCII, non-ASCII and empty-string-vs-omitted all
     reproduce it) — a server-side bug, not a client issue. Title-only
-    with ``format=epub`` is still accurate because we only skip on
-    ``exact_match AND has_format``; the server dedupes by exact
-    title+author at upload time.
+    is still accurate because we only skip on ``exact_match AND
+    has_format``; the server dedupes by exact title+author at upload time.
     """
-    params = {"title": title, "format": "epub"}
+    params = {"title": title, "format": fmt}
     last_exc: Optional[Exception] = None
     for attempt in range(3):
         try:
@@ -238,14 +275,23 @@ def already_has_format(data: Dict[str, Any]) -> bool:
     return False
 
 
+# calibre-web picks the format from the uploaded filename, so the extension
+# is what matters; the MIME type is only a hint.
+_MIME = {
+    ".epub": "application/epub+zip",
+    ".pdf": "application/pdf",
+}
+
+
 def upload(
     s: requests.Session, path: str, csrf: str, title: str, timeout: int = 180
 ) -> Dict[str, Any]:
     fname = sanitize_filename(os.path.basename(path))
+    mime = _MIME.get(os.path.splitext(fname)[1].lower(), "application/octet-stream")
     with open(path, "rb") as fh:
         files = {
             "csrf_token": (None, csrf),
-            "btn-upload": (fname, fh, "application/epub+zip"),
+            "btn-upload": (fname, fh, mime),
         }
         r = s.post(f"{BASE}/upload", files=files, timeout=timeout)
     out: Dict[str, Any] = {"http": r.status_code}
@@ -274,12 +320,81 @@ def upload_location(out: Dict[str, Any]) -> str:
     return "" if loc.strip("/") == "" else loc
 
 
-def verify(s: requests.Session, title: str, author: str = "") -> bool:
+_BOOK_ID_RE = re.compile(r"/book/(\d+)")
+
+
+def upload_book_id(location: str) -> Optional[int]:
+    """Parse the new record's id out of ``/book/<id>/``, or None."""
+    m = _BOOK_ID_RE.search(location or "")
+    return int(m.group(1)) if m else None
+
+
+def verify(
+    s: requests.Session,
+    title: str,
+    author: str = "",
+    fmt: str = "epub",
+    book_id: Optional[int] = None,
+) -> bool:
+    """Confirm the book we just created carries ``fmt``.
+
+    Prefer ``book_id``: the upload response hands back the new record's id,
+    and a bare id match cannot false-positive. Title matching is a fallback
+    only, and it is unreliable in both directions — short titles like "Abu"
+    match as substrings of unrelated books and never come back exact, while
+    a shared title like "Madilog" returns exact_match for a *different*
+    book that already carried the format.
+
+    ``fmt`` must match what was just uploaded, or PDF uploads get verified
+    against EPUB and reported UNVERIFIED while the file actually landed.
+    """
+    if book_id is not None:
+        # Ground truth: the record we just created, read from its own page.
+        return book_has_format(s, book_id, fmt)
     try:
-        return already_has_format(check(s, title))
+        data = check(s, title, fmt)
     except Exception as exc:
         LOG.warning("verify failed for %r: %s", title, exc)
         return False
+    return already_has_format(data)
+
+
+def load_catalog(path: str) -> List[Dict[str, Any]]:
+    """Load a book catalog as a list of {key,title,author,file_path} rows.
+
+    Two shapes are accepted, because the scrapers emit both:
+
+    * ``books_manifest.json`` — rows carry ``file_path`` directly. Preferred,
+      because the on-disk name need not match the slug (masasilam writes
+      ``{id}-{slug}.epub``, and kabe mixes bare slugs with id-prefixed ones).
+    * ``books.json`` — rows carry ``slug`` but no ``file_path``; the caller
+      resolves the file from ``--files-dir`` by slug instead.
+
+    Rows with neither ``file_path`` nor ``slug`` are dropped: a manifest
+    reports undownloaded books with ``file_path: None``, and uploading those
+    would only produce per-file noise.
+    """
+    data = json.load(open(path))
+    rows = data["books"] if isinstance(data, dict) and "books" in data else data
+    out: List[Dict[str, Any]] = []
+    for b in rows:
+        fp = b.get("file_path")
+        slug = str(b.get("slug") or "").strip()
+        key = str(b.get("key") or (fp or slug or "")).strip()
+        if fp:
+            key = os.path.basename(str(fp))
+        elif not slug:
+            continue
+        out.append(
+            {
+                "key": key,
+                "title": str(b.get("title") or "").strip(),
+                "author": str(b.get("author") or b.get("authorNames") or "").strip(),
+                "file_path": str(fp) if fp else None,
+                "slug": slug,
+            }
+        )
+    return out
 
 
 def load_manifest(path: str) -> Dict[str, Dict[str, Any]]:
@@ -331,9 +446,10 @@ def main() -> int:
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
     )
 
-    data = json.load(open(args.books_json))
-    books = data["books"] if isinstance(data, dict) else data
-    by_slug = {b["slug"]: b for b in books}
+    books = load_catalog(args.books_json)
+    # Keyed by the on-disk name when the catalog carries file_path, else by
+    # slug, so a manifest-driven run matches what --files-dir actually holds.
+    by_key = {b["key"]: b for b in books}
 
     logged = load_manifest(args.log)
     LOG.info(
@@ -346,22 +462,42 @@ def main() -> int:
     LOG.info("csrf ok (%d chars)", len(csrf))
 
     pending = []
-    for path in sorted(os.listdir(args.files_dir)):
-        if not path.endswith(".epub"):
+    no_meta = 0
+    for name in sorted(os.listdir(args.files_dir)):
+        stem, ext = os.path.splitext(name)
+        if ext.lower() not in (".epub", ".pdf"):
             continue
-        slug = path[: -len(".epub")]
-        if slug not in by_slug:
-            LOG.warning("no metadata for %s", slug)
+        book = by_key.get(name)
+        if book is None:
+            # Slug-keyed catalogs name files "{slug}.epub"; manifest catalogs
+            # name them "{id}-{slug}.epub", so try the bare stem too.
+            book = by_key.get(stem)
+        if book is None:
+            no_meta += 1
             continue
-        if args.only and not any(o in slug for o in args.only):
+        # Prefer the catalog's own path: it is authoritative when present and
+        # keeps the run honest if --files-dir was passed as a relative path.
+        path = book["file_path"] or os.path.join(args.files_dir, name)
+        if not os.path.exists(path):
+            path = os.path.join(args.files_dir, name)
+        if not os.path.exists(path):
+            LOG.warning("missing file for %s: %s", book["key"], path)
             continue
-        prev = logged.get(slug)
+        if args.only and not any(o in name for o in args.only):
+            continue
+        prev = logged.get(book["key"])
         if prev and prev.get("status") in ("uploaded", "exists"):
             continue
-        pending.append((slug, os.path.join(args.files_dir, path)))
+        pending.append((book["key"], path, book, ext.lstrip(".").lower(), prev))
 
     if args.limit:
         pending = pending[: args.limit]
+    if no_meta:
+        LOG.warning(
+            "%d .epub file(s) in %s had no catalog entry; skipped",
+            no_meta,
+            args.files_dir,
+        )
     LOG.info("%d pending uploads", len(pending))
 
     ok = skipped = failed = 0
@@ -379,13 +515,12 @@ def main() -> int:
             )
             logf.flush()
 
-        for i, (slug, path) in enumerate(pending, 1):
-            book = by_slug[slug]
+        for i, (slug, path, book, fmt, prev) in enumerate(pending, 1):
             title = (book.get("title") or "").strip()
             author = (book.get("author") or "").strip()
 
             try:
-                data_chk = check(s, title)
+                data_chk = check(s, title, fmt)
             except TransientCheckError as exc:
                 # Retryable: a flaky check must not be recorded as
                 # ``rejected``, or the next run skips the slug forever.
@@ -397,6 +532,18 @@ def main() -> int:
                 LOG.error("[%d/%d] check failed %s: %s", i, len(pending), slug, exc)
                 record(slug, "check_failed", error=str(exc))
                 failed += 1
+                continue
+
+            # Pre-upload dedupe: if the record we logged for this slug on an
+            # earlier pass still carries this format, it is already there.
+            # Reading the *page* rather than trusting the log is what stops a
+            # stale "unverified" entry from producing a second copy — the
+            # failure that duplicated 38 masasilam books on 2026-10-19.
+            prev_bid = upload_book_id(str((prev or {}).get("location") or ""))
+            if prev_bid is not None and book_has_format(s, prev_bid, fmt):
+                LOG.info("[%d/%d] EXISTS  %s -> /book/%d/", i, len(pending), title[:60], prev_bid)
+                record(slug, "exists", title=title, location=f"/book/{prev_bid}/")
+                skipped += 1
                 continue
 
             if already_has_format(data_chk):
@@ -429,8 +576,13 @@ def main() -> int:
             # even when the OPF creator is clean.
             upload_path = path
             tmp_path = None
-            needs_fold = bool(author and author != transliterate(author))
-            if not needs_fold:
+            # PDFs cannot be folded this way: their metadata lives in
+            # compressed streams, so rewriting bytes here would corrupt the
+            # file. Their scrapers embed metadata before download instead.
+            needs_fold = fmt == "epub" and bool(
+                author and author != transliterate(author)
+            )
+            if fmt == "epub" and not needs_fold:
                 try:
                     with zipfile.ZipFile(path) as zf:
                         needs_fold = any(
@@ -460,7 +612,7 @@ def main() -> int:
 
             if loc:
                 time.sleep(args.sleep_s)
-                if verify(s, title, author):
+                if verify(s, title, author, fmt, upload_book_id(loc)):
                     LOG.info("[%d/%d] UPLOADED %s -> %s", i, len(pending), title[:55], loc)
                     record(slug, "uploaded", title=title, location=loc)
                     ok += 1
