@@ -178,6 +178,18 @@ def get_csrf(s: requests.Session) -> str:
     return m.group(1)
 
 
+class TransientCheckError(RuntimeError):
+    """The check endpoint failed in a way that may succeed on a retry.
+
+    A 502/503/504 here is the reverse proxy or the app being briefly down,
+    not a statement about the book. Treating it as a hard failure marks the
+    slug ``rejected``, and a plain re-run then skips it forever — so a
+    minute of server flakiness can silently drop books from the corpus.
+    Raised instead so the caller can retry and, failing that, record it as
+    ``check_transient`` (retryable) rather than ``rejected`` (permanent).
+    """
+
+
 def check(s: requests.Session, title: str) -> Dict[str, Any]:
     """Format-aware dedupe check. Raises on auth failure.
 
@@ -190,16 +202,32 @@ def check(s: requests.Session, title: str) -> Dict[str, Any]:
     title+author at upload time.
     """
     params = {"title": title, "format": "epub"}
-    r = s.get(f"{BASE}/api/webhook/check", params=params, timeout=30)
-    if r.status_code != 200:
-        raise RuntimeError(f"check http={r.status_code}: {r.text[:120]}")
-    body = r.text.strip()
-    if not body:
-        return {"count": 0}
-    data = json.loads(body)
-    if "error" in data:
-        raise RuntimeError(f"check error: {data['error']}")
-    return data
+    last_exc: Optional[Exception] = None
+    for attempt in range(3):
+        try:
+            r = s.get(f"{BASE}/api/webhook/check", params=params, timeout=30)
+        except requests.RequestException as exc:
+            last_exc = exc
+            if attempt == 2:
+                raise TransientCheckError(f"check request failed: {exc}") from exc
+            time.sleep(1.5 * (attempt + 1))
+            continue
+        if r.status_code in (502, 503, 504):
+            last_exc = RuntimeError(f"check http={r.status_code}")
+            if attempt == 2:
+                raise TransientCheckError(str(last_exc)) from last_exc
+            time.sleep(1.5 * (attempt + 1))
+            continue
+        if r.status_code != 200:
+            raise RuntimeError(f"check http={r.status_code}: {r.text[:120]}")
+        body = r.text.strip()
+        if not body:
+            return {"count": 0}
+        data = json.loads(body)
+        if "error" in data:
+            raise RuntimeError(f"check error: {data['error']}")
+        return data
+    raise TransientCheckError(f"check exhausted retries: {last_exc}")
 
 
 def already_has_format(data: Dict[str, Any]) -> bool:
@@ -250,6 +278,14 @@ def load_manifest(path: str) -> Dict[str, Dict[str, Any]]:
             except json.JSONDecodeError:
                 continue
             if rec.get("slug"):
+                # A transient failure must not mask an earlier success: if a
+                # slug was uploaded and a later flaky run logged
+                # ``check_transient``, keep the successful record.
+                prev = done.get(rec["slug"])
+                if prev and prev.get("status") == "uploaded" and rec.get(
+                    "status"
+                ) in ("check_transient", "check_failed", "rejected"):
+                    continue
                 done[rec["slug"]] = rec
     return done
 
@@ -332,6 +368,13 @@ def main() -> int:
 
             try:
                 data_chk = check(s, title)
+            except TransientCheckError as exc:
+                # Retryable: a flaky check must not be recorded as
+                # ``rejected``, or the next run skips the slug forever.
+                LOG.error("[%d/%d] check transient %s: %s", i, len(pending), slug, exc)
+                record(slug, "check_transient", error=str(exc))
+                failed += 1
+                continue
             except RuntimeError as exc:
                 LOG.error("[%d/%d] check failed %s: %s", i, len(pending), slug, exc)
                 record(slug, "check_failed", error=str(exc))
