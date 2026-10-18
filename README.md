@@ -142,6 +142,18 @@ python3 scrape_langka_logos.py --no-download-docs
 python3 scrape_langka_logos.py --download-docs-with-metadata --docs-dir output/docs
 ```
 
+### Known limitation: Google Drive folder links
+
+Some Langka Logos records point at a Google Drive **folder** rather than a
+single file (e.g. `id=376 Budaya Sumba` → 22 PDFs, `id=432 Arjunawijaya` →
+15 PDFs). `_download_google_drive_file()` handles single-file `uc?export=download`
+links only, so a folder URL saves a Drive interstitial as `<slug>.html` and the
+record ends up with no PDF. These ids cannot be uploaded as a single book —
+they are multi-file sets and would need either a folder-download pass or manual
+handling. As of 2026-10-19, ids 376 and 432 are the known cases (`.html` left in
+`output/langka_logos/docs/`; the upload filter only accepts `.epub`/`.pdf`, so
+they are excluded from upload automatically).
+
 ### Output
 
 - `output/books.json`: `{ "meta": { ... }, "books": [ ... ] }`
