@@ -3,10 +3,11 @@
 Scraper for https://kabe.drepram.com/ (Kacabenggala Editions).
 
 - Discovers work URLs from the index (homepage or /works).
-- For each /works/<slug>, parses schema.org Book JSON-LD and the first
-  /api/documents/file/...pdf link.
-- Downloads PDFs (optionally in parallel via --concurrency) and embeds
-  metadata (title/author/subject/keywords + XMP).
+- For each /works/<slug>, parses schema.org Book JSON-LD and the
+  /api/documents/file/... document links, preferring EPUB over PDF.
+- Downloads documents (optionally in parallel via --concurrency) and
+  embeds metadata (title/author/subject/keywords + XMP for PDFs,
+  Dublin Core for EPUBs).
 
 The pure helpers (slugify, JSON-LD parsers, etc.) are re-exported from
 ``pustaka.*`` for backwards compatibility with the existing test suite
@@ -25,7 +26,7 @@ import re
 import sys
 import time
 import urllib.parse
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 LOG = logging.getLogger(__name__)
 
@@ -33,6 +34,7 @@ LOG = logging.getLogger(__name__)
 # PR 4 will replace this with ``pustaka.pdf.embed_pdf_metadata``.
 from pdf_metadata_embed import embed_pdf_metadata
 from pustaka.cli import add_http_args, add_out_dir_args
+from pustaka.epub import embed_epub_metadata
 from pustaka.http import download_to_path, http_get_text
 from pustaka.io import slugify as _pustaka_slugify
 from pustaka.io import (
@@ -66,7 +68,8 @@ __all__ = [
     "_discover_work_paths",
     "_parse_json_ld_blocks",
     "_book_from_json_ld",
-    "_first_pdf_path",
+    "_document_paths",
+    "_preferred_document",
     "_pdf_subject",
     "_keywords_from_tags",
     "scrape_work",
@@ -132,17 +135,36 @@ def _book_from_json_ld(items: List[Any]) -> Optional[Dict[str, Any]]:
     return None
 
 
-def _first_pdf_path(html: str) -> Optional[str]:
-    """Return the first /api/documents/file/...pdf link in ``html``, or None."""
-    m = re.search(r'(/api/documents/file/[^"\s]+\.pdf)', html, flags=re.IGNORECASE)
-    return m.group(1) if m else None
+def _document_paths(html: str) -> List[str]:
+    """Return all /api/documents/file/... document links in ``html``."""
+    return sorted(
+        set(
+            re.findall(
+                r'(/api/documents/file/[^"\s]+?\.(?:pdf|epub))(?=["\s])',
+                html,
+                flags=re.IGNORECASE,
+            )
+        )
+    )
+
+
+def _preferred_document(paths: Sequence[str]) -> Optional[str]:
+    """Pick the EPUB when the work offers one, falling back to the PDF."""
+    for path in paths:
+        if path.lower().endswith(".epub"):
+            return path
+    for path in paths:
+        if path.lower().endswith(".pdf"):
+            return path
+    return None
 
 
 def scrape_work(slug: str, html: str) -> Dict[str, Any]:
     ld = _parse_json_ld_blocks(html)
     book = _book_from_json_ld(ld) or {}
-    pdf_rel = _first_pdf_path(html)
-    pdf_url = urllib.parse.urljoin(BASE_URL, pdf_rel) if pdf_rel else None
+    doc_rel = _preferred_document(_document_paths(html))
+    doc_url = urllib.parse.urljoin(BASE_URL, doc_rel) if doc_rel else None
+    fmt = "epub" if doc_rel and doc_rel.lower().endswith(".epub") else "pdf"
     return {
         "slug": slug,
         "url": f"{BASE_URL}/works/{slug}",
@@ -151,8 +173,9 @@ def scrape_work(slug: str, html: str) -> Dict[str, Any]:
         "year": book.get("year") or "",
         "description": book.get("description") or "",
         "image": book.get("image"),
-        "pdf_path": pdf_rel,
-        "pdf_url": pdf_url,
+        "pdf_path": doc_rel,
+        "pdf_url": doc_url,
+        "format": fmt,
     }
 
 
@@ -211,6 +234,7 @@ def write_outputs(
         "title",
         "author",
         "year",
+        "format",
         "pdf_url",
         "url",
         "description",
@@ -276,30 +300,33 @@ def _download_one_pdf(
     embed_metadata: bool,
     embed_backup: bool,
 ) -> BookRecord:
-    """Download a single PDF (and optionally embed metadata). Thread-safe."""
+    """Download a single document, preferring EPUB over PDF. Thread-safe."""
     rec = _build_record(b)
     slug = rec.slug
     title = rec.title
     author = rec.author
-    pdf_url = b.get("pdf_url")
+    doc_url = b.get("pdf_url")
+    fmt = "epub" if str(b.get("format") or "").lower() == "epub" else "pdf"
+    year = str(rec.extra.get("year") or "")
     subject = str(rec.extra.get("subject") or "")
     tags = list(rec.extra.get("tags") or [])
     keywords = _keywords_from_tags(tags)
 
-    if not pdf_url:
+    if not doc_url:
         rec.status = Status.FAILED
-        rec.error = "no pdf_url"
+        rec.error = "no download url"
         return rec
 
     safe = _slugify(slug)
-    dest = os.path.join(files_dir, f"{safe}.pdf")
+    dest = os.path.join(files_dir, f"{safe}.{fmt}")
+    legacy_pdf = os.path.join(files_dir, f"{safe}.pdf")
     part_tmp = dest + ".part"
 
     # Clean up any stale partial download before checking if file exists
     if os.path.exists(part_tmp):
         try:
             os.remove(part_tmp)
-            LOG.info(f"[pdf] cleaned stale partial: {part_tmp}")
+            LOG.info(f"[doc] cleaned stale partial: {part_tmp}")
         except OSError:
             pass
 
@@ -307,48 +334,67 @@ def _download_one_pdf(
         if not embed_metadata:
             return
         try:
-            embed_pdf_metadata(
-                dest_path,
-                title=title,
-                author=author,
-                subject=subject,
-                keywords=keywords,
-                publisher=KABE_PUBLISHER,
-                write_xmp=True,
-                backup=embed_backup,
-            )
-            LOG.info(f"[pdf-meta] {slug}")
+            if dest_path.lower().endswith(".epub"):
+                embed_epub_metadata(
+                    dest_path,
+                    title=title,
+                    author=author,
+                    subject=subject,
+                    keywords=keywords,
+                    publisher=KABE_PUBLISHER,
+                    publication_date=year,
+                )
+            else:
+                embed_pdf_metadata(
+                    dest_path,
+                    title=title,
+                    author=author,
+                    subject=subject,
+                    keywords=keywords,
+                    publisher=KABE_PUBLISHER,
+                    publication_date=year,
+                    write_xmp=True,
+                    backup=embed_backup,
+                )
+            LOG.info(f"[doc-meta] {slug}")
         except Exception as ex:
             LOG.warning(
-                f"[pdf-meta] failed {slug}: {ex}",
+                f"[doc-meta] failed {slug}: {ex}",
             )
 
     if os.path.exists(dest) and os.path.getsize(dest) > 0:
         rec.status = Status.SKIPPED
         rec.file_path = dest
-        LOG.info(f"[pdf] {slug} -> {dest} (skipped)")
+        LOG.info(f"[doc] {slug} -> {dest} (skipped)")
         _embed(dest)
         return rec
 
-    LOG.info(f"[pdf] {slug} -> {dest}")
+    LOG.info(f"[doc] {slug} -> {dest}")
     try:
         download_to_path(
-            pdf_url,
+            doc_url,
             dest,
             timeout_s=timeout_s,
             retries=retries,
             backoff_s=backoff_s,
-            chunk_size=1024 * 512,  # 512 KB chunks — large PDFs, fast links
+            chunk_size=1024 * 512,  # 512 KB chunks — large documents, fast links
         )
         rec.status = Status.DOWNLOADED
         rec.file_path = dest
-        LOG.info(f"[pdf] {slug} -> {dest}")
+        # EPUB wins: drop the legacy PDF copy once the EPUB is on disk.
+        if fmt == "epub" and os.path.isfile(legacy_pdf):
+            try:
+                os.remove(legacy_pdf)
+                LOG.info(f"[doc] {slug}: superseded PDF with EPUB")
+            except OSError as ex:
+                LOG.warning(f"[doc] could not remove legacy PDF {legacy_pdf}: {ex}")
+        LOG.info(f"[doc] {slug} -> {dest}")
         _embed(dest)
     except Exception as e:
         rec.status = Status.FAILED
         rec.error = str(e)
         rec.file_path = None
-        LOG.warning(f"[pdf] failed {slug}: {e}")
+        LOG.warning(f"[doc] failed {slug}: {e}")
 
     return rec
 
@@ -372,7 +418,7 @@ def download_pdfs(
     """
     os.makedirs(files_dir, exist_ok=True)
     n = len(books)
-    LOG.info(f"[pdf] downloading {n} PDF(s) with concurrency={concurrency}")
+    LOG.info(f"[doc] downloading {n} document(s) with concurrency={concurrency}")
 
     def _wrapped(b: Dict[str, Any]) -> BookRecord:
         # Print progress in the worker; stdout ordering is best-effort.
@@ -389,7 +435,7 @@ def download_pdfs(
     if concurrency <= 1:
         records: List[BookRecord] = []
         for i, b in enumerate(books, start=1):
-            LOG.info(f"[pdf] {i}/{n} {b.get('slug')}")
+            LOG.info(f"[doc] {i}/{n} {b.get('slug')}")
             records.append(_wrapped(b))
             if sleep_s > 0:
                 time.sleep(sleep_s)
@@ -405,7 +451,7 @@ def embed_metadata_from_manifest(
     backup: bool,
     limit: Optional[int],
 ) -> int:
-    """Re-embed metadata for every downloaded/skipped PDF listed in the manifest."""
+    """Re-embed metadata for every downloaded/skipped file in the manifest."""
     with open(manifest_path, "r", encoding="utf-8") as f:
         manifest = json.load(f)
     if not isinstance(manifest, list):
@@ -417,7 +463,7 @@ def embed_metadata_from_manifest(
         if row.get("status") not in ("downloaded", "skipped"):
             continue
         path = row.get("file_path")
-        if not path or not str(path).lower().endswith(".pdf"):
+        if not path or not str(path).lower().endswith((".pdf", ".epub")):
             continue
         if not os.path.isfile(path):
             continue
@@ -438,21 +484,33 @@ def embed_metadata_from_manifest(
             keywords = _keywords_from_tags(tags)
         publisher = str(row.get("publisher") or KABE_PUBLISHER)
         try:
-            embed_pdf_metadata(
-                path,
-                title=title,
-                author=author,
-                subject=subject,
-                keywords=keywords,
-                publisher=publisher,
-                write_xmp=True,
-                backup=backup,
-            )
+            if str(path).lower().endswith(".epub"):
+                embed_epub_metadata(
+                    path,
+                    title=title,
+                    author=author,
+                    subject=subject,
+                    keywords=keywords,
+                    publisher=publisher,
+                    publication_date=str(row.get("year") or ""),
+                    backup=backup,
+                )
+            else:
+                embed_pdf_metadata(
+                    path,
+                    title=title,
+                    author=author,
+                    subject=subject,
+                    keywords=keywords,
+                    publisher=publisher,
+                    write_xmp=True,
+                    backup=backup,
+                )
             updated += 1
-            LOG.info(f"[pdf-meta] {path}")
+            LOG.info(f"[doc-meta] {path}")
         except Exception as e:
             LOG.warning(
-                f"[pdf-meta] failed {path}: {e}",
+                f"[doc-meta] failed {path}: {e}",
             )
     return updated
 
@@ -476,13 +534,18 @@ KABE_MANIFEST_FIELDS = (
 
 
 def main() -> None:
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+    )
     p = argparse.ArgumentParser(
         description="Scrape kabe.drepram.com (Kacabenggala Editions)"
     )
     add_out_dir_args(p, default="output/kabe")
     p.add_argument(
         "--index",
-        default="/",
+        # The homepage only features a subset of works; "/works" lists the
+        # full catalog.
+        default="/works",
         choices=list(INDEX_PATHS),
         help="Page to discover /works/* links from",
     )

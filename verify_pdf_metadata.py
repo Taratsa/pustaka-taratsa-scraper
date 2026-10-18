@@ -42,7 +42,9 @@ def _check_one(path: str) -> Dict[str, object]:
         author = str(md.get("/Author") or "").strip()
         subject = str(md.get("/Subject") or "").strip()
         keywords = str(md.get("/Keywords") or "").strip()
-        publisher = str(md.get("/Company") or "").strip()
+        # embed_pdf_metadata writes /Publisher; older Word-style files
+        # carry the publisher in /Company — accept either.
+        publisher = str(md.get("/Publisher") or md.get("/Company") or "").strip()
         has_xmp = bool(getattr(r, "xmp_metadata", None))
 
         row["has_info_title"] = bool(title)

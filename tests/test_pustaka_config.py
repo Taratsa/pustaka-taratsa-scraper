@@ -33,8 +33,11 @@ SOURCES_IN_README = [
     "kabe",
     "kemendikdasmen",
     "archipelago_aaa",
+    "pustaka_merdeka_sopi",
     "api_kartini",
     "pussinbed",
+    "pustaka_agraria",
+    "pustaka_budaya",
 ]
 
 

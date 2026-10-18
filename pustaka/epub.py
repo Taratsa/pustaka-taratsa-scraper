@@ -35,7 +35,7 @@ _DC_FIELDS = (
     ("title", "title"),
     ("creator", "author"),
     ("subject", "subject"),
-    ("description", "subject"),
+    ("description", "description"),
     ("publisher", "publisher"),
     ("date", "publication_date"),
 )
@@ -117,6 +117,7 @@ def embed_epub_metadata(
     title: str = "",
     author: str = "",
     subject: str = "",
+    description: str = "",
     keywords: str = "",
     publisher: str = "",
     publication_date: str = "",
@@ -140,6 +141,7 @@ def embed_epub_metadata(
         "title": title,
         "author": author,
         "subject": subject or keywords,
+        "description": description,
         "publisher": publisher,
         "publication_date": publication_date or creation_date,
     }
@@ -163,10 +165,15 @@ def embed_epub_metadata(
 
     new_opf = _build_opf_xml(opf_bytes, **values)
 
-    fd, tmp_path = tempfile.mkstemp(
-        prefix=os.path.basename(epub_path) + ".", suffix=".epub"
+    # Create the temp file next to the target, not in tempfile's default
+    # directory: os.replace() below is only atomic within one filesystem,
+    # and TMPDIR may be a different mount from the destination.
+    tmp_fd, tmp_path = tempfile.mkstemp(
+        dir=os.path.dirname(epub_path) or None,
+        prefix=os.path.basename(epub_path) + ".",
+        suffix=".epub",
     )
-    os.close(fd)
+    os.close(tmp_fd)
     try:
         with zipfile.ZipFile(tmp_path, "w") as out:
             for info, raw in entries:

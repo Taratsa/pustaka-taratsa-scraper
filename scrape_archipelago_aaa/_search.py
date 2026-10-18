@@ -61,6 +61,7 @@ def search_items(
 def get_all_identifiers_via_api(
     *,
     uploader_email: str,
+    mediatype: Optional[str] = None,
     retries: int = 3,
 ) -> List[str]:
     """Fetch all item identifiers for a given uploader email via archive.org API.
@@ -68,6 +69,9 @@ def get_all_identifiers_via_api(
     Uses the advanced search API which supports ``uploader:email`` queries.
     """
     identifiers: List[str] = []
+    query = f"uploader:{uploader_email}"
+    if mediatype:
+        query += f" AND mediatype:{mediatype}"
     rows = 1000
     page = 1
 
@@ -76,7 +80,7 @@ def get_all_identifiers_via_api(
             resp = requests.get(
                 "https://archive.org/advancedsearch.php",
                 params={
-                    "q": f"uploader:{uploader_email}",
+                    "q": query,
                     "fl[]": ["identifier"],
                     "output": "json",
                     "rows": rows,
@@ -107,7 +111,9 @@ def get_all_identifiers_via_api(
             LOG.info(f"[search] retry {retries}: {e}")
             time.sleep(1)
             return get_all_identifiers_via_api(
-                uploader_email=uploader_email, retries=retries - 1
+                uploader_email=uploader_email,
+                mediatype=mediatype,
+                retries=retries - 1,
             )
 
     return identifiers

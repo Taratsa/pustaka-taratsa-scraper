@@ -13,8 +13,12 @@ Scraper collection to gather books from various Indonesian digital library sourc
 | Kacabenggala | `https://kabe.drepram.com/` | Static Next.js site with PDF downloads |
 | Kemendikdasmen | Repositori perpustakaan Kemendikdasmen | Educational materials |
 | Archipelago AAA | Archive.org collection | Historical archives |
+| Pustaka Merdeka Sopi | `https://archive.org/details/@pustaka_merdeka_sopi` | Indonesian book archive |
 | Api Kartini | Google Drive dump | Indonesian women's magazine archive |
-## Scripts
+| KontraS | `https://kontras.org/` | KontraS publications (books, zines, and fact sheets) |
+| Pustaka Budaya | `https://pustakabudaya.id/` | Public digital library needing a member account to borrow books |
+| Koalisi Seni | `https://koalisiseni.or.id/advokasi/penelitian/` | Research reports and publications (Google Drive PDFs) |
+| SEA Anarchist Library | `https://sea.theanarchistlibrary.org/category/language/bahasa-indonesia` | Southeast Asian Anarchist Library — Bahasa Indonesia texts (paginated listing, EPUB/PDF) |
 
 - `scrape_langka_logos.py` — Langka Logos API scraper
 - `scrape_perempuan.py` — Ensiklopedia Perempuan scraper
@@ -23,8 +27,13 @@ Scraper collection to gather books from various Indonesian digital library sourc
 - `scrape_kabe.py` — Kacabenggala scraper
 - `scrape_kemendikdasmen.py` — Kemendikdasmen scraper
 - `scrape_archipelago_aaa.py` — Archipelago AAA scraper
+- `scrape_pustaka_merdeka_sopi.py` — Pustaka Merdeka Sopi archive.org account scraper
 - `scrape_kartini_drive.py` — Api Kartini Google Drive scraper
-- `pdf_metadata_embed.py` — Embed PDF metadata (Info + XMP)
+- `scrape_pustaka_agraria.py` — Pustaka Agraria Blogger scraper
+- `scrape_kontras.py` — KontraS publications scraper
+- `scrape_pustaka_budaya.py` — Pustaka Budaya scraper (requires borrowing, see below)
+- `scrape_koalisiseni.py` — Koalisi Seni research and publications scraper
+- `scrape_sea_anarchist_library.py` — SEA Anarchist Library Bahasa Indonesia scraper (EPUB preferred)
 - `verify_pdf_metadata.py` — Verify embedded PDF metadata
 
 ## Requirements
@@ -51,6 +60,10 @@ output/
 ├── kemendikdasmen/
 ├── archipelago_aaa/
 ├── api_kartini/                        # api_kartini.json / api_kartini.csv
+├── kontras/                            # books.json / books.csv + files/
+├── pustaka_budaya/                     # books.json / books.csv + files/
+├── koalisiseni/                        # books.json / books.csv + files/
+├── sea-anarchist-library/              # books.json / books.csv + files/
 └── pussinbed/
 ```
 
@@ -70,8 +83,46 @@ uv run python scrape_masasilam.py
 uv run python scrape_kabe.py
 uv run python scrape_kemendikdasmen.py
 uv run python scrape_archipelago_aaa.py
-uv run python scrape_kartini_drive.py
+uv run python scrape_koalisiseni.py
+uv run python scrape_sea_anarchist_library.py --fetch-details --embed-metadata
+# Pustaka Budaya needs a logged-in browser cookie (see section below)
+PUSTAKA_BUDAYA_COOKIE="..." uv run python scrape_pustaka_budaya.py --limit 3
 ```
+
+
+## Pustaka Budaya (`pustakabudaya.id`)
+
+The catalog is public, but the PDF of each book is only available after you
+**borrow** it with a member account (POST `/books/{id}/borrow`, 30-day loan).
+The scraper therefore needs an authenticated session:
+
+1. Log in at <https://pustakabudaya.id/login> in your browser.
+2. Copy the browser's cookie header value for `pustakabudaya.id` (the
+   `remember_web_*`, `pustaka_budaya_session`, and `XSRF-TOKEN` cookies)
+   and provide it via `PUSTAKA_BUDAYA_COOKIE` or `--session-cookie`.
+   The scraper never stores or commits credentials; session cookies expire
+   like your browser login.
+
+```bash
+# Metadata only (public catalog + detail pages; no account interaction)
+uv run python scrape_pustaka_budaya.py --no-download-pdfs
+
+# Borrow and download the first three books with a session cookie
+PUSTAKA_BUDAYA_COOKIE="..." uv run python scrape_pustaka_budaya.py --limit 3
+
+# Or store the cookie in a file (chmod 600) and point at it
+uv run python scrape_pustaka_budaya.py --session-cookie /path/to/cookie --limit 3
+```
+
+Respects per-account borrowing limits: a failed borrow is recorded in the
+manifest as `failed` (with the server's reason) and is never retried.
+Outputs default to `output/pustaka_budaya/`:
+
+- `books.json` / `books.csv`: normalized catalog + detail records.
+- `books_manifest.json` / `books_manifest.csv`: borrow + download status per
+  book.
+- `calibre_import.csv`: Calibre-ready import rows.
+- `files/<slug>.pdf`: the full borrowed PDF with embedded metadata.
 
 
 ## Ensiklopedia Perempuan (`perempuan.logosid.app`)

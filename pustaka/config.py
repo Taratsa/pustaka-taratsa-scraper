@@ -38,6 +38,9 @@ DEFAULT_OUTPUT_LAYOUT: Dict[str, SourceLayout] = {
     "archipelago_aaa": SourceLayout(
         "output/archipelago-aaa", "output/archipelago-aaa/files"
     ),
+    "pustaka_merdeka_sopi": SourceLayout(
+        "output/pustaka-merdeka-sopi", "output/pustaka-merdeka-sopi/files"
+    ),
     "api_kartini": SourceLayout(
         "output/api_kartini",
         "output/api_kartini/files",
@@ -45,9 +48,20 @@ DEFAULT_OUTPUT_LAYOUT: Dict[str, SourceLayout] = {
         csv_name="api_kartini.csv",
     ),
     "pussinbed": SourceLayout("output/pussinbed", "output/pussinbed/files"),
+    "pustaka_agraria": SourceLayout(
+        "output/pustaka_agraria", "output/pustaka_agraria/files"
+    ),
     "perempuan": SourceLayout("output/perempuan", "output/perempuan/files"),
     "nonviolent_conflict": SourceLayout(
         "output/nonviolent_conflict", "output/nonviolent_conflict/files"
+    ),
+    "kontras": SourceLayout("output/kontras", "output/kontras/files"),
+    "pustaka_budaya": SourceLayout(
+        "output/pustaka_budaya", "output/pustaka_budaya/files"
+    ),
+    "koalisiseni": SourceLayout("output/koalisiseni", "output/koalisiseni/files"),
+    "sea_anarchist_library": SourceLayout(
+        "output/sea-anarchist-library", "output/sea-anarchist-library/files"
     ),
 }
 

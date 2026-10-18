@@ -61,6 +61,7 @@ def build_xmp_packet(
     keywords: str,
     publisher: str = "",
     creation_date: str = "",
+    description: str = "",
 ) -> bytes:
     """Build a Dublin Core XMP packet for the given fields.
 
@@ -93,6 +94,19 @@ def build_xmp_packet(
             "\n      </dc:date>"
         )
 
+    # Only emit dc:description when the caller supplies a real one. It used
+    # to mirror `subject`, which put junk (e.g. a language tag) in the
+    # description field that calibre-web shows as the book blurb.
+    description_block = ""
+    if description.strip():
+        description_block = (
+            "\n      <dc:description>"
+            "\n        <rdf:Alt>"
+            f"\n          <rdf:li xml:lang='x-default'>{esc(description)}</rdf:li>"
+            "\n        </rdf:Alt>"
+            "\n      </dc:description>"
+        )
+
     xmp = (
         "<?xpacket begin='\ufeff' id='W5M0MpCehiHzreSzNTczkc9d'?>"
         "\n<x:xmpmeta xmlns:x='adobe:ns:meta/'>"
@@ -109,17 +123,12 @@ def build_xmp_packet(
         "\n          <rdf:li>" + esc(author) + "</rdf:li>"
         "\n        </rdf:Seq>"
         "\n      </dc:creator>"
-        "\n      <dc:description>"
-        "\n        <rdf:Alt>"
-        "\n          <rdf:li xml:lang='x-default'>" + esc(subject) + "</rdf:li>"
-        "\n        </rdf:Alt>"
-        "\n      </dc:description>"
         "\n      <dc:subject>"
         "\n        <rdf:Bag>"
         "\n          <rdf:li>" + esc(keywords) + "</rdf:li>"
         "\n        </rdf:Bag>"
         "\n      </dc:subject>"
-        f"{publisher_block}{date_block}"
+        f"{description_block}{publisher_block}{date_block}"
         "\n    </rdf:Description>"
         "\n  </rdf:RDF>"
         "\n</x:xmpmeta>"
@@ -170,6 +179,7 @@ def embed_pdf_metadata(
     publisher: str = "",
     publication_date: str = "",
     creation_date: str = "",
+    description: str = "",
     write_xmp: bool = True,
     backup: bool = False,
 ) -> None:
@@ -249,6 +259,7 @@ def embed_pdf_metadata(
             keywords=keywords,
             publisher=publisher,
             creation_date=publication_date or creation_date,
+            description=description,
         )
 
     tmp_path = pdf_path + ".meta.tmp"
@@ -274,6 +285,7 @@ def _attach_xmp_packet(
     keywords: str,
     publisher: str,
     creation_date: str,
+    description: str = "",
 ) -> None:
     """Attach an XMP /Metadata stream to ``writer`` if pypdf supports it.
 
@@ -299,6 +311,7 @@ def _attach_xmp_packet(
         keywords=keywords,
         publisher=publisher,
         creation_date=creation_date,
+        description=description,
     )
     try:
         xmp_stream = DecodedStreamObject()

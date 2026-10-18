@@ -14,10 +14,11 @@ import pytest
 from scrape_kabe import (
     _book_from_json_ld,
     _discover_work_paths,
-    _first_pdf_path,
+    _document_paths,
     _keywords_from_tags,
     _parse_json_ld_blocks,
     _pdf_subject,
+    _preferred_document,
     _slugify,
 )
 
@@ -145,21 +146,44 @@ def test_book_from_json_ld_first_book_wins() -> None:
     assert _book_from_json_ld(items)["title"] == "Real"
 
 
-# ----- _first_pdf_path -------------------------------------------------------
+# ----- _document_paths + _preferred_document ----------------------------------
 
 
-def test_first_pdf_path_finds_link() -> None:
-    html = '<a href="/api/documents/file/Some%20Book-1.pdf">x</a>'
-    assert _first_pdf_path(html) == "/api/documents/file/Some%20Book-1.pdf"
+def test_document_paths_finds_both_formats() -> None:
+    html = (
+        '<a href="/api/documents/file/Some%20Book.epub">x</a>'
+        '<a href="/api/documents/file/Some%20Book-1.pdf">y</a>'
+    )
+    assert _document_paths(html) == [
+        "/api/documents/file/Some%20Book-1.pdf",
+        "/api/documents/file/Some%20Book.epub",
+    ]
 
 
-def test_first_pdf_path_case_insensitive_extension() -> None:
+def test_document_paths_case_insensitive_extension() -> None:
     html = '<a href="/api/documents/file/Some%20Book-1.PDF">x</a>'
-    assert _first_pdf_path(html) == "/api/documents/file/Some%20Book-1.PDF"
+    assert "/api/documents/file/Some%20Book-1.PDF" in _document_paths(html)
 
 
-def test_first_pdf_path_returns_none_when_absent() -> None:
-    assert _first_pdf_path("<p>no pdf here</p>") is None
+def test_document_paths_returns_empty_when_absent() -> None:
+    assert _document_paths("<p>no documents here</p>") == []
+
+
+def test_preferred_document_favors_epub_over_pdf() -> None:
+    paths = [
+        "/api/documents/file/Some%20Book-1.pdf",
+        "/api/documents/file/Some%20Book.epub",
+    ]
+    assert _preferred_document(paths) == "/api/documents/file/Some%20Book.epub"
+
+
+def test_preferred_document_falls_back_to_pdf() -> None:
+    paths = ["/api/documents/file/Some%20Book-1.pdf"]
+    assert _preferred_document(paths) == "/api/documents/file/Some%20Book-1.pdf"
+
+
+def test_preferred_document_returns_none_when_absent() -> None:
+    assert _preferred_document([]) is None
 
 
 # ----- _pdf_subject + _keywords_from_tags -------------------------------------

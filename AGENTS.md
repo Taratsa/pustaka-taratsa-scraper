@@ -14,9 +14,13 @@ Scraper collection to gather books from various Indonesian digital library sourc
 |Bajak Archive & Library|Archive.org account `@bajak_archive_library`|Indonesian book archive (uploader `bajakarsip@protonmail.com`)|
 |Bebaskan Buku|Archive.org account `@bebaskanbuku`|Book archive (uploader `bebaskanbuku`)|
 |SEDANE|Archive.org account `@sedane`|Labour research archive (uploader `perburuhan.sedane@gmail.com`)|
+|Pustaka Merdeka Sopi|Archive.org account `@pustaka_merdeka_sopi`|Indonesian book archive (uploader `pustakamerdekasopi@gmail.com`)|
 |Api Kartini|Google Drive dump|Indonesian women's magazine archive|
 |Pussinbed|Various sources|Book aggregator|
 |QiArchive|Archive.org|General archive|
+|Pustaka Agraria|`https://www.pustakaagraria.or.id/`|Agrarian books and publications|
+|Koalisi Seni|`https://koalisiseni.or.id/advokasi/penelitian/`|Research reports and publications (Google Drive PDFs)|
+|SEA Anarchist Library|`https://sea.theanarchistlibrary.org/category/language/bahasa-indonesia`|Southeast Asian Anarchist Library — Bahasa Indonesia texts (paginated listing, EPUB preferred / PDF, per-book Publication→publisher, pubdates, notes→description)|
 
 ## Package Structure
 
@@ -50,9 +54,13 @@ scrape_archipelago_aaa/  # Shared archive.org account scraper package
 | `scrape_bajak_archive_library.py` | Archive.org `@bajak_archive_library` |
 | `scrape_bebaskanbuku.py` | Archive.org `@bebaskanbuku` |
 | `scrape_sedane.py` | Archive.org `@sedane` |
+| `scrape_pustaka_merdeka_sopi.py` | Archive.org `@pustaka_merdeka_sopi` |
 | `scrape_kartini_drive.py` | Api Kartini Google Drive scraper |
 | `scrape_pussinbed.py` | Pussinbed aggregator |
 | `scrape_qiarchive.py` | QiArchive scraper |
+| `scrape_pustaka_agraria.py` | Pustaka Agraria Blogger scraper |
+| `scrape_koalisiseni.py` | Koalisi Seni research and publications scraper |
+| `scrape_sea_anarchist_library.py` | SEA Anarchist Library Bahasa Indonesia scraper (EPUB preferred; per-book Publication→publisher, pubdates, notes→description) |
 | `scrape_books.py` | Generic book scraper |
 | `pdf_metadata_embed.py` | Embed PDF metadata (Info + XMP) |
 | `verify_pdf_metadata.py` | Verify embedded PDF metadata |
@@ -79,6 +87,8 @@ output/
 ├── kemendikdasmen/
 ├── archipelago_aaa/
 ├── api_kartini/
+├── koalisiseni/
+├── sea-anarchist-library/              # books.json / books.csv + files/
 └── repositori/
 ```
 
@@ -103,6 +113,8 @@ uv run python scrape_sedane.py
 uv run python scrape_kartini_drive.py
 uv run python scrape_pussinbed.py
 uv run python scrape_qiarchive.py
+uv run python scrape_koalisiseni.py
+uv run python scrape_sea_anarchist_library.py --fetch-details --embed-metadata
 uv run python scrape_books.py
 
 # PDF utilities

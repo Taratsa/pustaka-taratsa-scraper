@@ -19,10 +19,15 @@ dev = [
 ]
 
 [project.scripts]
-# Real entry point — replaces the old thin wrapper that just re-exported main().
+# Real entry points for supported scrapers.
 scrape-langka-logos = "scrape_langka_logos:main"
 scrape-perempuan = "scrape_perempuan:main"
+scrape-pustaka-agraria = "scrape_pustaka_agraria:main"
 scrape-nonviolent-conflict = "scrape_nonviolent_conflict:main"
+scrape-kontras = "scrape_kontras:main"
+scrape-pustaka-budaya = "scrape_pustaka_budaya:main"
+scrape-koalisiseni = "scrape_koalisiseni:main"
+scrape-sea-anarchist-library = "scrape_sea_anarchist_library:main"
 
 [build-system]
 requires = ["hatchling"]

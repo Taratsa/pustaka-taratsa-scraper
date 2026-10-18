@@ -53,6 +53,7 @@ def main() -> None:
         default=UPLOADER_EMAIL,
         help=f"Uploader email used in advancedsearch (default: {UPLOADER_EMAIL})",
     )
+    p.add_argument("--mediatype", help="Optional archive.org media type filter")
     p.add_argument(
         "--publisher",
         default=PUBLISHER,
@@ -126,7 +127,9 @@ def main() -> None:
     # Discover identifiers (this tells us about new items since the last run).
     LOG.info("searching archive.org for uploader=%s ...", args.uploader_email)
     all_identifiers = get_all_identifiers_via_api(
-        uploader_email=args.uploader_email, retries=args.retries
+        uploader_email=args.uploader_email,
+        mediatype=args.mediatype,
+        retries=args.retries,
     )
     LOG.info("found %d items total", len(all_identifiers))
 
@@ -194,6 +197,7 @@ def main() -> None:
     meta = {
         "account_id": args.account_id,
         "uploader_email": args.uploader_email,
+        "mediatype": args.mediatype,
         "publisher": args.publisher,
         "item_count": len(all_items),
         "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
