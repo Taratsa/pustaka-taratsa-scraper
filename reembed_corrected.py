@@ -1,14 +1,16 @@
-"""Re-embed corrected metadata and build a repair manifest for live records.
+"""Re-embed corrected metadata across EVERY downloaded file.
 
-Mapping used:
-  upload_books.json : key (basename) -> identifier, file_path, title
-  upload_log.jsonl  : key -> status + /book/<id>/ location
-  books.json        : identifier -> subjects, creator, date, description
+Source of truth:
+  files_manifest.json : one row per item (archive_identifier, file_path)
+  books.json          : identifier -> subjects / creator / date / description
 
-Writes live_repair_manifest.json listing every uploaded book and the tag
-list it SHOULD carry (Calibre-Web imports /Subject as tags, so the old
-description-as-Subject embedding left paragraph fragments in the tag
-list).
+Mapping written into the file:
+  /Subject      <- item subjects        (Calibre-Web imports this as TAGS)
+  /Keywords     <- build_tags(item)     (same, minus archive.org house noise)
+  dc:description<- item description     (Calibre-Web book blurb)
+
+Also emits live_repair_manifest.json for records already uploaded with the
+old description-as-Subject metadata.
 """
 from __future__ import annotations
 
@@ -33,6 +35,8 @@ def load_json_rows(path: str) -> list:
         return []
     data = json.load(open(path, encoding="utf-8"))
     rows = data.get("books", data) if isinstance(data, dict) else data
+    if isinstance(rows, dict):                      # files manifest wrapper
+        rows = rows.get("manifest", [])
     return rows or []
 
 
@@ -48,49 +52,32 @@ def load_log(path: str) -> dict:
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
-        out[rec.get("slug")] = rec        # last record wins
+        out[rec.get("slug")] = rec
     return out
 
 
 def main() -> int:
     repair = []
     for label, base, publisher in CORPORA:
-        books_by_ident = {r.get("archive_identifier"): r
-                          for r in load_json_rows(os.path.join(base, "books.json"))}
+        books = {r.get("archive_identifier"): r
+                 for r in load_json_rows(os.path.join(base, "books.json"))}
+        manifest = load_json_rows(os.path.join(base, "files", "files_manifest.json"))
         catalog = load_json_rows(os.path.join(base, "upload_books.json"))
         log = load_log(os.path.join(base, "upload_log.jsonl"))
 
-        uploaded = 0
-        reembedded = 0
-        for entry in catalog:
-            key = entry.get("key")
-            rec = log.get(key)
-            if not rec or rec.get("status") != "uploaded":
-                continue
-            uploaded += 1
-            ident = entry.get("identifier")
-            row = books_by_ident.get(ident)
-
-            m = re.search(r"/book/(\d+)/", str(rec.get("location") or ""))
-            book_id = int(m.group(1)) if m else None
-            tags = build_tags(row) if row else []
-            repair.append({
-                "corpus": label,
-                "book_id": book_id,
-                "location": rec.get("location"),
-                "slug": key,
-                "identifier": ident,
-                "title": (row or {}).get("title") or entry.get("title"),
-                "correct_tags": tags,
-            })
-
-            path = entry.get("file_path")
+        done = skipped = 0
+        for mrow in manifest:
+            ident = mrow.get("archive_identifier")
+            path = mrow.get("file_path")
+            row = books.get(ident)
             if not (row and path and os.path.exists(path) and path.lower().endswith(".pdf")):
+                skipped += 1
                 continue
             subject = _build_subject_string(
                 subjects=row.get("subject") or [],
                 creator=row.get("creator") or "",
                 date=row.get("date") or "",
+                title=row.get("title") or "",
             )
             _embed_pdf(
                 path,
@@ -99,12 +86,30 @@ def main() -> int:
                 publisher=publisher,
                 date=row.get("date") or "",
                 subject=subject,
-                keywords=", ".join(tags),
+                keywords=", ".join(build_tags(row)),
                 description=row.get("description") or "",
             )
-            reembedded += 1
+            done += 1
+        print(f"{label}: re-embedded={done} skipped={skipped}")
 
-        print(f"{label}: uploaded={uploaded} re-embedded={reembedded}")
+        # repair manifest: only records actually uploaded
+        by_key = {e.get("key"): e for e in catalog}
+        for key, rec in log.items():
+            if rec.get("status") != "uploaded":
+                continue
+            entry = by_key.get(key) or {}
+            ident = entry.get("identifier")
+            row = books.get(ident) or {}
+            m = re.search(r"/book/(\d+)/", str(rec.get("location") or ""))
+            repair.append({
+                "corpus": label,
+                "book_id": int(m.group(1)) if m else None,
+                "location": rec.get("location"),
+                "slug": key,
+                "identifier": ident,
+                "title": row.get("title") or entry.get("title"),
+                "correct_tags": build_tags(row) if row else [],
+            })
 
     out = "/home/xx/.hermes/cache/scratch/live_repair_manifest.json"
     with open(out, "w", encoding="utf-8") as fh:

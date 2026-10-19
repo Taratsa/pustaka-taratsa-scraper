@@ -7,6 +7,7 @@ fields like ``_ebext_files`` preserved across runs) and the
 
 from __future__ import annotations
 
+import re
 import os
 import time
 from typing import Any, Dict, List, Optional
@@ -39,6 +40,8 @@ def build_tags(item: Dict[str, Any]) -> List[str]:
             candidates = [str(v) for v in val]
         else:
             continue
+        # a single entry may be one long comma-joined string
+        candidates = [part for c in candidates for part in str(c).split(",")]
         for c in candidates:
             tag = c.strip()
             if not tag:
@@ -46,14 +49,54 @@ def build_tags(item: Dict[str, Any]) -> List[str]:
             # archive.org house collections and per-user favourites
             # ('fav-<user>') are not topical tags -- they flooded every
             # book's tag list on the first uploads.
-            if tag.lower().startswith("fav-") or tag.lower() in (
-                "opensource",
-                "community",
-                "inlibrary",
-                "printdisabled",
+            low = tag.lower()
+            if (
+                low.startswith("fav-")
+                or low.startswith("booksbylanguage")
+                or low in ("opensource", "community", "inlibrary", "printdisabled")
             ):
                 continue
             seen.setdefault(tag.lower(), tag)
+    # Drop subject entries that merely restate the title or author --
+    # uploaders often paste both into the subject field.
+    def _norm(value):
+        return re.sub(r"[^a-z0-9 ]+", " ", str(value or "").lower()).strip()
+
+    _skip = {_norm(item.get("title")), _norm(item.get("creator"))} - {""}
+    if _skip:
+        seen = {k: v for k, v in seen.items() if k not in _skip}
+
+    # Drop subject entries that restate the title or the author, and split
+    # comma-joined subject strings into individual terms.
+    def _norm(value):
+        return re.sub(r"[^a-z0-9 ]+", " ", str(value or "").lower()).strip()
+
+    title_n = _norm(item.get("title"))
+    creator_n = _norm(item.get("creator"))
+    cleaned = {}
+    for key, value in seen.items():
+        key_n = _norm(value)
+        if not key_n:
+            continue
+        if key_n in (title_n, creator_n):
+            continue
+        if len(key_n) >= 12 and title_n and (key_n in title_n or title_n in key_n):
+            continue
+        if creator_n and len(key_n) >= 6 and key_n in creator_n:
+            continue
+        term_tokens = set(key_n.split())
+        title_tokens = set(title_n.split())
+        if len(term_tokens) >= 3 and title_tokens:
+            if len(term_tokens & title_tokens) / len(term_tokens) >= 0.6:
+                continue
+        term_words = key_n.split()
+        title_words = title_n.split()
+        if len(term_words) >= 3 and len(title_words) >= 3:
+            if term_words[:3] == title_words[:3]:
+                continue
+        cleaned[key] = value
+    seen = cleaned
+
     # Provenance tag: shared by every book in this scraper account, but
     # useful as a filter/shelf axis in Calibre-Web so users can list all
     # books from this source. Goes through the same dedup map so it

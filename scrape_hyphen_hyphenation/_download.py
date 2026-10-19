@@ -12,6 +12,7 @@ logic is reused by the per-item ``enrich`` step.
 
 from __future__ import annotations
 
+import re
 import logging
 import os
 import urllib.parse
@@ -32,6 +33,7 @@ def _build_subject_string(
     subjects,
     creator: str,
     date: str,
+    title: str = "",
 ) -> str:
     """Return the PDF /Subject value.
 
@@ -40,11 +42,42 @@ def _build_subject_string(
     description belongs in dc:description (the book blurb); feeding it
     here turned a whole paragraph into the tag list.
     """
+    def _norm(value):
+        return re.sub(r"[^a-z0-9 ]+", " ", str(value or "").lower()).strip()
+
+    title_n = _norm(title)
+    creator_n = _norm(creator)
     seen = {}
-    for s in subjects or []:
-        tag = str(s).strip()
-        if tag:
-            seen.setdefault(tag.lower(), tag)
+    for raw in subjects or []:
+        # a subject entry may be one long comma-joined string
+        for part in str(raw).split(","):
+            tag = part.strip()
+            if not tag:
+                continue
+            tag_n = _norm(tag)
+            if not tag_n:
+                continue
+            if tag_n in (title_n, creator_n):
+                continue
+            # drop title/author echoes ("Title: subtitle", "Author name")
+            if len(tag_n) >= 12 and title_n and (tag_n in title_n or title_n in tag_n):
+                continue
+            if creator_n and len(tag_n) >= 6 and tag_n in creator_n:
+                continue
+            # a term that is mostly made of title words is a title echo
+            term_tokens = set(tag_n.split())
+            title_tokens = set(title_n.split())
+            if len(term_tokens) >= 3 and title_tokens:
+                if len(term_tokens & title_tokens) / len(term_tokens) >= 0.6:
+                    continue
+            # a term that opens with the same words as the title is a
+            # title echo ("Sejarah Gerakan Buruh Indonesia: Dari Tahun ...")
+            term_words = tag_n.split()
+            title_words = title_n.split()
+            if len(term_words) >= 3 and len(title_words) >= 3:
+                if term_words[:3] == title_words[:3]:
+                    continue
+            seen.setdefault(tag_n, tag)
     if seen:
         return ", ".join(list(seen.values())[:12])
     if creator:
@@ -145,7 +178,7 @@ def download_single(
     best_file = item.get("_best_file") or {}
     # /Subject becomes Calibre-Web TAGS -- keep it to real subjects.
     subject_str = _build_subject_string(
-        subjects=item.get("subject") or [], creator=creator, date=date
+        subjects=item.get("subject") or [], creator=creator, date=date, title=title
     )
     if not best_file:
         LOG.warning(
