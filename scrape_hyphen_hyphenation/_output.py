@@ -43,6 +43,16 @@ def build_tags(item: Dict[str, Any]) -> List[str]:
             tag = c.strip()
             if not tag:
                 continue
+            # archive.org house collections and per-user favourites
+            # ('fav-<user>') are not topical tags -- they flooded every
+            # book's tag list on the first uploads.
+            if tag.lower().startswith("fav-") or tag.lower() in (
+                "opensource",
+                "community",
+                "inlibrary",
+                "printdisabled",
+            ):
+                continue
             seen.setdefault(tag.lower(), tag)
     # Provenance tag: shared by every book in this scraper account, but
     # useful as a filter/shelf axis in Calibre-Web so users can list all

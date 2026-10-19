@@ -28,22 +28,26 @@ LOG = logging.getLogger(__name__)
 
 def _build_subject_string(
     *,
-    description: str,
+    subjects,
     creator: str,
     date: str,
 ) -> str:
-    """Pick a sensible subject string for the PDF metadata."""
-    if description and description not in ("-", "", "None"):
-        # Trim very long descriptions so the PDF metadata Subject stays readable.
-        if len(description) > 240:
-            return description[:237].rstrip() + "..."
-        return description
-    if creator and date:
-        return f"{creator} · {date}"
+    """Return the PDF /Subject value.
+
+    Calibre-Web imports /Subject as TAGS and splits it on commas, so this
+    must be the item's real subject list -- never the description. The
+    description belongs in dc:description (the book blurb); feeding it
+    here turned a whole paragraph into the tag list.
+    """
+    seen = {}
+    for s in subjects or []:
+        tag = str(s).strip()
+        if tag:
+            seen.setdefault(tag.lower(), tag)
+    if seen:
+        return ", ".join(list(seen.values())[:12])
     if creator:
         return creator
-    if date:
-        return f"{PUBLISHER} · {date}"
     return PUBLISHER
 
 
@@ -56,6 +60,7 @@ def _embed_pdf(
     date: str,
     subject: str,
     keywords: str,
+    description: str = "",
     backup: bool = False,
 ) -> None:
     try:
@@ -65,6 +70,7 @@ def _embed_pdf(
                 title=title,
                 author=author,
                 subject=subject,
+                description=description,
                 keywords=keywords,
                 publisher=publisher if publisher else PUBLISHER,
                 publication_date=date,
@@ -76,6 +82,7 @@ def _embed_pdf(
                 title=title,
                 author=author,
                 subject=subject,
+                description=description,
                 keywords=keywords,
                 publisher=publisher if publisher else PUBLISHER,
                 creation_date=date,
@@ -191,8 +198,9 @@ def download_single(
     keywords = ", ".join(build_tags(item))
     description = str(item.get("description") or "")
     best_file = item.get("_best_file") or {}
+    # /Subject becomes Calibre-Web TAGS -- keep it to real subjects.
     subject_str = _build_subject_string(
-        description=description, creator=creator, date=date
+        subjects=item.get("subject") or [], creator=creator, date=date
     )
     if not best_file:
         LOG.warning(
@@ -236,6 +244,7 @@ def download_single(
                 date=date,
                 subject=subject_str,
                 keywords=keywords,
+                description=description,
                 backup=embed_backup,
             )
         return row
@@ -263,6 +272,7 @@ def download_single(
             date=date,
             subject=subject_str,
             keywords=keywords,
+            description=description,
             backup=embed_backup,
         )
     return row
