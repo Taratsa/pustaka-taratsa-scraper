@@ -512,7 +512,7 @@ def main() -> int:
         pending = pending[: args.limit]
     if no_meta:
         LOG.warning(
-            "%d .epub file(s) in %s had no catalog entry; skipped",
+            "%d file(s) in %s had no catalog entry; skipped",
             no_meta,
             args.files_dir,
         )

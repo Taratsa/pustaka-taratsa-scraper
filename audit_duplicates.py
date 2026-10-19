@@ -129,17 +129,22 @@ def main() -> int:
         detail = []
         if same_work:
             same_work.sort(key=lambda x: -x[2])
-            bid, cand, ov = same_work[0]
-            fmts = page_formats(session, bid)
-            if args.want_format in fmts:
-                verdict = "duplicate"
-            else:
-                verdict = "format-addition"
             detail = [
                 {"book_id": b, "title": c, "overlap": o,
                  "formats": sorted(page_formats(session, b))}
                 for b, c, o in same_work[:4]
             ]
+            # Decide on the union of ALL same-work matches: a title that
+            # carries our format in any copy is a duplicate, even when the
+            # best-overlap match happens to be a format-less record.
+            seen_formats = set()
+            for m in detail:
+                seen_formats.update(m["formats"])
+            verdict = (
+                "duplicate"
+                if args.want_format in seen_formats
+                else "format-addition"
+            )
 
         report.append({
             "title": title,
