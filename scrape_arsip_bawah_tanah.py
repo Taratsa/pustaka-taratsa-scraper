@@ -29,7 +29,12 @@ import sys
 import time
 from typing import Any, Dict, List, Optional
 
-from scrape_arsip_bawah_tanah import ACCOUNT_ID, MEDIATYPE_FILTER
+from scrape_arsip_bawah_tanah import (
+    ACCOUNT_ID,
+    MEDIATYPE_FILTER,
+    PUBLISHER,
+    UPLOADER_EMAIL,
+)
 from scrape_arsip_bawah_tanah._download import download_single
 from scrape_arsip_bawah_tanah._output import flush_outputs, write_files_manifest
 from scrape_arsip_bawah_tanah._search import (
@@ -53,6 +58,22 @@ def main() -> None:
     )
     p.add_argument(
         "--out-dir", default="output/arsip_bawah_tanah", help="books.json / books.csv"
+    )
+    # Account overrides: the module constants are just the default source.
+    p.add_argument(
+        "--account",
+        default=None,
+        help=f"archive.org account handle (default: {ACCOUNT_ID})",
+    )
+    p.add_argument(
+        "--uploader-email",
+        default=None,
+        help="account's uploader email, the searchable key (default: package value)",
+    )
+    p.add_argument(
+        "--publisher",
+        default=None,
+        help=f"publisher stamped into embedded metadata (default: {PUBLISHER})",
     )
     p.add_argument("--timeout-s", type=int, default=60)
     p.add_argument("--retries", type=int, default=3)
@@ -95,6 +116,25 @@ def main() -> None:
     )
     args = p.parse_args()
 
+    # Resolve account overrides ONCE, then rebind them in every submodule
+    # that captured the package constants at import time. Without this the
+    # listing query and the embedded publisher would keep pointing at the
+    # package default account.
+    account = args.account or ACCOUNT_ID
+    uploader_email = args.uploader_email or UPLOADER_EMAIL
+    publisher = args.publisher or PUBLISHER
+    if (account, uploader_email, publisher) != (ACCOUNT_ID, UPLOADER_EMAIL, PUBLISHER):
+        import scrape_arsip_bawah_tanah._download as _dl
+        import scrape_arsip_bawah_tanah._output as _out
+        import scrape_arsip_bawah_tanah._search as _se
+
+        _se.ACCOUNT_ID = account
+        _se.UPLOADER_EMAIL = uploader_email
+        _dl.PUBLISHER = publisher
+        _out.ACCOUNT_ID = account
+        _out.PUBLISHER = publisher
+        LOG.info("target account overridden -> %s (%s)", account, uploader_email)
+
     books_json_path = os.path.join(args.out_dir, "books.json")
     files_dir = args.files_dir
     os.makedirs(files_dir, exist_ok=True)
@@ -116,7 +156,7 @@ def main() -> None:
     # 1. Discover items via the SPA's account_details endpoint.
     LOG.info(
         "fetching items for %s (mediatype=%s) ...",
-        ACCOUNT_ID,
+        account,
         MEDIATYPE_FILTER,
     )
     raw_hits = fetch_all_via_search_api(retries=args.retries)
@@ -194,7 +234,7 @@ def main() -> None:
 
     # 6. Final flush.
     meta = {
-        "account_id": ACCOUNT_ID,
+        "account_id": account,
         "mediatype_filter": MEDIATYPE_FILTER,
         "item_count": len(all_items),
         "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
