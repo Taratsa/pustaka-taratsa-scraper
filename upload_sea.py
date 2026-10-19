@@ -438,6 +438,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--csrf-every", type=int, default=15)
     ap.add_argument("--sleep-s", type=float, default=0.8)
+    ap.add_argument("--max-mb", type=float, default=100.0,
+                    help="skip files larger than this (Cloudflare ~100MB ceiling)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", nargs="*", default=None, help="slug substrings")
     args = ap.parse_args()
@@ -462,6 +464,7 @@ def main() -> int:
     LOG.info("csrf ok (%d chars)", len(csrf))
 
     pending = []
+    oversize = []  # (key, path, book, size) skipped by --max-mb
     no_meta = 0
     for name in sorted(os.listdir(args.files_dir)):
         stem, ext = os.path.splitext(name)
@@ -487,6 +490,21 @@ def main() -> int:
             continue
         prev = logged.get(book["key"])
         if prev and prev.get("status") in ("uploaded", "exists"):
+            continue
+        # Cloudflare kills uploads over ~100MB before Calibre-Web finishes
+        # (real ceiling confirmed 2026-08-14; >180MB is a guaranteed 524).
+        # Record as size_blocked - retryable, not rejected - so a later
+        # compression pass (or server-side copy) can clear it on re-run.
+        max_bytes = args.max_mb * 1000 * 1000
+        fsize = os.path.getsize(path)
+        if fsize > max_bytes:
+            LOG.warning(
+                "size_blocked %s (%.1fMB > %.0fMB)",
+                name,
+                fsize / (1000 * 1000),
+                args.max_mb,
+            )
+            oversize.append((book["key"], path, book, fsize))
             continue
         pending.append((book["key"], path, book, ext.lstrip(".").lower(), prev))
 
@@ -514,6 +532,12 @@ def main() -> int:
                 + "\n"
             )
             logf.flush()
+
+        # size_blocked is retryable, not terminal: a compression pass or a
+        # --max-mb bump clears it on the next run. Recorded here (not in the
+        # scan loop) because record() only exists once the log is open.
+        for okey, _opath, obook, osize in oversize:
+            record(okey, "size_blocked", title=obook["title"], size=osize)
 
         for i, (slug, path, book, fmt, prev) in enumerate(pending, 1):
             title = (book.get("title") or "").strip()
