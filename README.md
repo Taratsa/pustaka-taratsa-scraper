@@ -17,6 +17,7 @@ Scraper collection to gather books from various Indonesian digital library sourc
 | Api Kartini | Google Drive dump | Indonesian women's magazine archive |
 | Koalisi Seni | `https://koalisiseni.or.id/advokasi/penelitian/` | Research reports and publications (Google Drive PDFs) |
 | SEA Anarchist Library | `https://sea.theanarchistlibrary.org/category/language/bahasa-indonesia` | Southeast Asian Anarchist Library — Bahasa Indonesia texts (paginated listing, EPUB/PDF) |
+| Arsip Bawah Tanah | `https://archive.org/details/@arsip_bawah_tanah` | archive.org user account — Indonesian anarchist/leftist texts (170 items; official `internetarchive` lib listing by uploader email) |
 
 - `scrape_langka_logos.py` — Langka Logos API scraper
 - `scrape_perempuan.py` — Ensiklopedia Perempuan scraper
@@ -30,6 +31,7 @@ Scraper collection to gather books from various Indonesian digital library sourc
 - `scrape_pustaka_agraria.py` — Pustaka Agraria Blogger scraper
 - `scrape_koalisiseni.py` — Koalisi Seni research and publications scraper
 - `scrape_sea_anarchist_library.py` — SEA Anarchist Library Bahasa Indonesia scraper (EPUB preferred)
+- `scrape_arsip_bawah_tanah.py` — archive.org user-account scraper (internetarchive lib, MD5-verified downloads)
 - `verify_pdf_metadata.py` — Verify embedded PDF metadata
 
 ## Requirements
