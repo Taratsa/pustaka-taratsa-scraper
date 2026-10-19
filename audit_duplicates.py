@@ -46,6 +46,11 @@ def tokens(text: str) -> set:
     return {t for t in norm.split() if len(t) > 2 and t not in STOP}
 
 
+def numbers(text: str) -> set:
+    """Series/issue numbers ('Amor Fati #1' vs '#3') must never be ignored."""
+    return set(re.findall(r"\d+", text or ""))
+
+
 def search(session, query: str):
     url = f"{BASE}/search?query={urllib.parse.quote(query)}"
     resp = session.get(url, timeout=30)
@@ -97,13 +102,27 @@ def main() -> int:
         hits = search(session, probe)
         want = tokens(title)
 
+        want_nums = numbers(title)
         same_work = []
         for bid, cand in hits:
             ctoks = tokens(cand)
             if not ctoks:
                 continue
-            overlap = len(want & ctoks) / max(len(want), 1)
-            if overlap >= 0.6:
+            inter = want & ctoks
+            if not inter:
+                continue
+            # Issue numbers disambiguate series items; if both sides carry
+            # numbers and none match, they are different issues (an "Amor
+            # Fati #1" is not "Amor Fati #3").
+            cand_nums = numbers(cand)
+            if want_nums and cand_nums and not (want_nums & cand_nums):
+                continue
+            # Score against BOTH lengths so a short title embedded in a
+            # longer different work ("Amor Fati" inside "Kosa Asmaraloka
+            # Kontra Amor Fati") does not score 1.0 as a subset match.
+            overlap = len(inter) / max(len(want), len(ctoks))
+            strong_token = max((len(t) for t in inter), default=0) >= 6
+            if overlap >= 0.55 and (len(inter) >= 2 or strong_token):
                 same_work.append((bid, cand, round(overlap, 2)))
 
         verdict = "unique"
