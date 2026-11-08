@@ -108,12 +108,17 @@ def _parse_json_ld_blocks(html: str) -> List[Any]:
     return out
 
 
+# kabe.drepram.com serves works as schema.org Book, Article or CreativeWork JSON-LD.
+# Both carry name/author/datePublished/description/image with the same meaning.
+KABE_WORK_TYPES = ("Book", "Article", "CreativeWork")
+
+
 def _book_from_json_ld(items: List[Any]) -> Optional[Dict[str, Any]]:
-    """Return the first Book entry from a list of JSON-LD objects, if any."""
+    """Return the first Book/Article work entry from a list of JSON-LD objects, if any."""
     for item in items:
         if not isinstance(item, dict):
             continue
-        if item.get("@type") != "Book":
+        if item.get("@type") not in KABE_WORK_TYPES:
             continue
         author = item.get("author")
         author_name = ""

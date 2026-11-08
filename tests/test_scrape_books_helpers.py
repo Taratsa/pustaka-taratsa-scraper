@@ -149,3 +149,31 @@ def test_try_filename_from_content_disposition(
     header: str | None, expected: str | None
 ) -> None:
     assert _try_filename_from_content_disposition(header) == expected
+
+
+# ----- scrape_books pagination dedupe ---------------------------------------
+
+
+def test_scrape_books_dedupes_items_shifted_across_pages(monkeypatch) -> None:
+    """Book 2 appears on both page 1 and page 2 (the API shifted it mid-scrape)."""
+    import scrape_books as sb
+
+    pages = {
+        1: {"totalPages": 2, "total": 4, "data": [{"id": 1}, {"id": 2}]},
+        2: {"totalPages": 2, "total": 4, "data": [{"id": 2}, {"id": 3}, {"id": 4}]},
+    }
+
+    def fake_get(url, **_kw):
+        page = int(url.split("page=")[1].split("&")[0]) if "page=" in url else 1
+        return pages[page]
+
+    monkeypatch.setattr(sb, "_http_get_json", fake_get)
+    monkeypatch.setattr(sb, "_build_url", lambda page, size: f"https://x/?page={page}")
+    _meta, books = sb.scrape_books(
+        page_size=2, start_page=1, end_page=None,
+        timeout_s=1, retries=0, backoff_s=0, sleep_s=0,
+    )
+    ids = [b["id"] for b in books]
+    assert ids == [1, 2, 3, 4]
+    assert len(ids) == len(set(ids))
+    assert books[1]["source_page"] == 1  # first occurrence wins

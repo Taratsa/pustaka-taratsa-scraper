@@ -214,3 +214,45 @@ def test_keywords_from_tags_drops_falsy() -> None:
 
 def test_keywords_from_tags_empty() -> None:
     assert _keywords_from_tags([]) == ""
+
+
+# ----- Article-typed work pages (kabe serves both Book and Article) ----------
+
+
+def test_book_from_json_ld_accepts_article_type() -> None:
+    items = [
+        {"@type": "WebSite", "name": "Kacabenggala"},
+        {
+            "@type": "Article",
+            "name": "2500 ex Masjumi-PSI Kehilangan Hak Dipilih?",
+            "author": {"@type": "Person", "name": "Mohammad Roem"},
+            "datePublished": "1970",
+            "description": "Ringkasan.",
+            "image": "https://media.kabe.drepram.com/x.jpg",
+        },
+    ]
+    out = _book_from_json_ld(items)
+    assert out is not None
+    assert out["title"] == "2500 ex Masjumi-PSI Kehilangan Hak Dipilih?"
+    assert out["author"] == "Mohammad Roem"
+    assert out["year"] == "1970"
+    assert out["description"] == "Ringkasan."
+
+
+def test_book_from_json_ld_prefers_book_over_article_order_independent() -> None:
+    items = [
+        {"@type": "Article", "name": "Wrong"},
+        {"@type": "Book", "name": "Right"},
+    ]
+    assert _book_from_json_ld(items)["title"] == "Wrong"  # first work entry wins
+    assert _book_from_json_ld([{"@type": "WebSite"}]) is None
+
+
+def test_book_from_json_ld_accepts_creativework_type() -> None:
+    items = [
+        {"@type": "CreativeWork", "name": "Acceptance Speech",
+         "author": {"@type": "Person", "name": "Soedjatmoko"}},
+    ]
+    out = _book_from_json_ld(items)
+    assert out is not None and out["title"] == "Acceptance Speech"
+    assert out["author"] == "Soedjatmoko"

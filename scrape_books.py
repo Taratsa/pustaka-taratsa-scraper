@@ -586,6 +586,7 @@ def scrape_books(
         raise ValueError("--end-page must be >= start-page")
 
     books: List[Dict[str, Any]] = []
+    seen_ids: set = set()
     meta = {
         "base_url": BASE_URL,
         "page_size": page_size,
@@ -609,6 +610,13 @@ def scrape_books(
         )
         page_data = payload.get("data", []) or []
         for b in page_data:
+            # The API shifts items between pages while we page through it, so the
+            # same book can come back on two pages. Keep the first occurrence.
+            bid = b.get("id")
+            if bid is not None and bid in seen_ids:
+                continue
+            if bid is not None:
+                seen_ids.add(bid)
             b = dict(b)
             b["source_page"] = page
             books.append(b)
