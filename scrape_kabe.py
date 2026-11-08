@@ -23,6 +23,7 @@ import json
 import logging
 import os
 import re
+import html as html_lib
 import sys
 import time
 import urllib.parse
@@ -141,16 +142,18 @@ def _book_from_json_ld(items: List[Any]) -> Optional[Dict[str, Any]]:
 
 
 def _document_paths(html: str) -> List[str]:
-    """Return all /api/documents/file/... document links in ``html``."""
-    return sorted(
-        set(
-            re.findall(
-                r'(/api/documents/file/[^"\s]+?\.(?:pdf|epub))(?=["\s])',
-                html,
-                flags=re.IGNORECASE,
-            )
-        )
+    """Return all /api/documents/file/... document links in ``html``.
+
+    Links are HTML attributes, so apostrophes arrive as ``&#x27;`` and other
+    entities likewise. Decode them, or the URL points at a file that does not
+    exist (kabe's "...New Order's Jails" EPUB 404s when left escaped).
+    """
+    found = re.findall(
+        r'(/api/documents/file/[^"\s]+?\.(?:pdf|epub))(?=["\s])',
+        html,
+        flags=re.IGNORECASE,
     )
+    return sorted({html_lib.unescape(p) for p in found})
 
 
 def _preferred_document(paths: Sequence[str]) -> Optional[str]:
@@ -164,10 +167,48 @@ def _preferred_document(paths: Sequence[str]) -> Optional[str]:
     return None
 
 
-def scrape_work(slug: str, html: str) -> Dict[str, Any]:
+def _document_ranking(paths: Sequence[str]) -> List[str]:
+    """Return the work's document links, EPUB first, then PDF, in stable order."""
+    epubs = [p for p in paths if p.lower().endswith(".epub")]
+    pdfs = [p for p in paths if p.lower().endswith(".pdf")]
+    return epubs + pdfs
+
+
+def _first_live_document(paths: Sequence[str], probe) -> Optional[str]:
+    """Return the first document path whose URL ``probe`` reports as live.
+
+    kabe sometimes lists an EPUB whose file 404s while the PDF for the same
+    work is live. ``probe(url) -> bool`` decides liveness. If nothing probes
+    live, fall back to the top-ranked path so the failure stays visible.
+    """
+    ranked = _document_ranking(paths)
+    for rel in ranked:
+        if probe(urllib.parse.urljoin(BASE_URL, rel)):
+            return rel
+    return ranked[0] if ranked else None
+
+
+def _probe_url(url: str, timeout_s: int = 30) -> bool:
+    """Return True when ``url`` serves a file.
+
+    Uses a one-byte ranged GET, not HEAD: kabe answers HEAD with 404 for files
+    that GET serves fine, so HEAD gives false negatives.
+    """
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            return 200 <= resp.status < 400
+    except Exception:
+        return False
+
+
+def scrape_work(slug: str, html: str, probe=_probe_url) -> Dict[str, Any]:
     ld = _parse_json_ld_blocks(html)
     book = _book_from_json_ld(ld) or {}
-    doc_rel = _preferred_document(_document_paths(html))
+    doc_rel = _first_live_document(_document_paths(html), probe)
     doc_url = urllib.parse.urljoin(BASE_URL, doc_rel) if doc_rel else None
     fmt = "epub" if doc_rel and doc_rel.lower().endswith(".epub") else "pdf"
     return {

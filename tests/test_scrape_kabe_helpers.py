@@ -256,3 +256,83 @@ def test_book_from_json_ld_accepts_creativework_type() -> None:
     out = _book_from_json_ld(items)
     assert out is not None and out["title"] == "Acceptance Speech"
     assert out["author"] == "Soedjatmoko"
+
+
+# ----- document fallback when the EPUB 404s ---------------------------------
+
+
+def test_first_live_document_skips_dead_epub_for_live_pdf() -> None:
+    from scrape_kabe import _first_live_document
+
+    paths = ["/api/documents/file/Work.epub", "/api/documents/file/Work.pdf"]
+    dead = {"https://kabe.drepram.com/api/documents/file/Work.epub"}
+    probe = lambda url: url not in dead  # noqa: E731
+    assert _first_live_document(paths, probe) == "/api/documents/file/Work.pdf"
+
+
+def test_first_live_document_prefers_epub_when_live() -> None:
+    from scrape_kabe import _first_live_document
+
+    paths = ["/api/documents/file/Work.pdf", "/api/documents/file/Work.epub"]
+    assert _first_live_document(paths, lambda u: True) == "/api/documents/file/Work.epub"
+
+
+def test_first_live_document_falls_back_to_top_ranked_when_none_live() -> None:
+    from scrape_kabe import _first_live_document
+
+    paths = ["/api/documents/file/Work.pdf", "/api/documents/file/Work.epub"]
+    assert _first_live_document(paths, lambda u: False) == "/api/documents/file/Work.epub"
+    assert _first_live_document([], lambda u: True) is None
+
+
+def test_scrape_work_uses_probe_to_choose_document() -> None:
+    from scrape_kabe import scrape_work
+
+    html = (
+        '<a href="/api/documents/file/Work.epub">e</a>'
+        '<a href="/api/documents/file/Work.pdf">p</a>'
+    )
+    out = scrape_work("work", html, probe=lambda u: u.endswith(".pdf"))
+    assert out["pdf_url"] == "https://kabe.drepram.com/api/documents/file/Work.pdf"
+    assert out["format"] == "pdf"
+
+
+def test_document_paths_decodes_html_entities() -> None:
+    html = '<a href="/api/documents/file/Hersri%20-%20New%20Order&#x27;s%20Jails.epub">x</a>'
+    assert _document_paths(html) == ["/api/documents/file/Hersri%20-%20New%20Order's%20Jails.epub"]
+
+
+def test_probe_url_uses_ranged_get_not_head(monkeypatch) -> None:
+    """kabe 404s HEAD for live files, so the probe must send a GET (ranged)."""
+    import scrape_kabe as sk
+
+    seen = {}
+
+    class _Resp:
+        status = 206
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        seen["method"] = req.get_method()
+        seen["range"] = req.get_header("Range")
+        return _Resp()
+
+    monkeypatch.setattr(sk.urllib.request, "urlopen", fake_urlopen)
+    assert sk._probe_url("https://x/y.epub") is True
+    assert seen["method"] == "GET"
+    assert seen["range"] == "bytes=0-0"
+
+
+def test_probe_url_false_on_http_error(monkeypatch) -> None:
+    import scrape_kabe as sk
+
+    def boom(req, timeout=None):
+        raise OSError("404")
+
+    monkeypatch.setattr(sk.urllib.request, "urlopen", boom)
+    assert sk._probe_url("https://x/missing.epub") is False
