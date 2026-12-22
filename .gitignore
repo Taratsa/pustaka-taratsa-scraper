@@ -18,5 +18,9 @@ node_modules/
 .DS_Store
 
 # Downloaded files (scraped content)
-output/
+output/*
+!output/langka_catalogue/
+output/langka_catalogue/*
+!output/langka_catalogue/*.py
+!output/langka_catalogue/README.md
 .codegraph/daemon.pid
