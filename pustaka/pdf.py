@@ -53,6 +53,11 @@ def load_pypdf() -> Tuple[Any, Any]:
 # ----- XMP packet builder ----------------------------------------------------
 
 
+def _split_topics(value: str) -> list:
+    """Split a ';'-separated topic string into individual tags (empty items dropped)."""
+    return [t.strip() for t in (value or "").split(";") if t.strip()]
+
+
 def build_xmp_packet(
     *,
     title: str,
@@ -125,16 +130,16 @@ def build_xmp_packet(
         "\n      </dc:creator>"
         "\n      <dc:subject>"
         "\n        <rdf:Bag>"
-        "\n          <rdf:li>" + esc(subject) + "</rdf:li>"
-        "\n        </rdf:Bag>"
+        + "".join("\n          <rdf:li>" + esc(t) + "</rdf:li>" for t in _split_topics(subject))
+        + "\n        </rdf:Bag>"
         "\n      </dc:subject>"
         # `dc:subject` used to be written from `keywords`, so every caller
         # passing `subject=` had it silently dropped while the keyword list
         # masqueraded as the subject. Keywords get their own bag.
         "\n      <dc:keywords>"
         "\n        <rdf:Bag>"
-        "\n          <rdf:li>" + esc(keywords) + "</rdf:li>"
-        "\n        </rdf:Bag>"
+        + "".join("\n          <rdf:li>" + esc(t) + "</rdf:li>" for t in _split_topics(keywords))
+        + "\n        </rdf:Bag>"
         "\n      </dc:keywords>"
         f"{description_block}{publisher_block}{date_block}"
         "\n    </rdf:Description>"
@@ -270,7 +275,14 @@ def embed_pdf_metadata(
             description=description,
         )
 
-    tmp_path = pdf_path + ".meta.tmp"
+    # Use a short fixed-length temp name in the same directory. Appending a
+    # suffix to the source filename breaks on long catalogue names (ENAMETOOLONG).
+    import tempfile
+
+    tmp_fd, tmp_path = tempfile.mkstemp(
+        prefix=".pdfmeta-", suffix=".tmp", dir=os.path.dirname(os.path.abspath(pdf_path))
+    )
+    os.close(tmp_fd)
     try:
         with open(tmp_path, "wb") as f:
             writer.write(f)

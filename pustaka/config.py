@@ -59,6 +59,7 @@ DEFAULT_OUTPUT_LAYOUT: Dict[str, SourceLayout] = {
     "sea_anarchist_library": SourceLayout(
         "output/sea-anarchist-library", "output/sea-anarchist-library/files"
     ),
+    "elsam": SourceLayout("output/elsam", "output/elsam/files"),
 }
 
 

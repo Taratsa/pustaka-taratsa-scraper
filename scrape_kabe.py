@@ -196,7 +196,13 @@ def _probe_url(url: str, timeout_s: int = 30) -> bool:
     """
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-0"},
+        headers={
+            "User-Agent": (
+                "PustakaTaratsa-Archiver/1.0 "
+                "(https://pustaka.taratsa.id; non-commercial digital library; respects robots.txt)"
+            ),
+            "Range": "bytes=0-0",
+        },
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout_s) as resp:

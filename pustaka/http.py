@@ -25,7 +25,10 @@ from typing import Any, Callable, Dict, Optional, Tuple
 
 from pustaka.io import guess_extension, try_filename_from_content_disposition
 
-DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; pustaka-taratsa-scraper/1.0)"
+DEFAULT_USER_AGENT = (
+    "PustakaTaratsa-Archiver/1.0 "
+    "(https://pustaka.taratsa.id; non-commercial digital library; respects robots.txt)"
+)
 
 # Chunk size used when streaming downloads to disk. 128 KB is a good default:
 # small enough to flush progress on slow links, large enough to keep
