@@ -4,35 +4,76 @@ Scraper collection to gather books from various Indonesian digital library sourc
 
 ## Sources
 
-| Source | URL | Description |
-|--------|-----|-------------|
-| Langka Logos | `https://langka.logosid.app/` | Paginated JSON API |
-| Ensiklopedia Perempuan | `https://perempuan.logosid.app/` | Indonesian women's magazine, newspaper, and book archive |
-| International Center on Nonviolent Conflict | `https://www.nonviolent-conflict.org/resource-library/?fwp_language=bahasa-indonesia` | Indonesian civil-resistance resource library |
-| MasasilaM | `https://masasilam.com/api/books` | Indonesian books |
-| Kacabenggala | `https://kabe.drepram.com/` | Static Next.js site with PDF downloads |
-| Kemendikdasmen | Repositori perpustakaan Kemendikdasmen | Educational materials |
-| Archipelago AAA | Archive.org collection | Historical archives |
-| Pustaka Merdeka Sopi | `https://archive.org/details/@pustaka_merdeka_sopi` | Indonesian book archive |
-| Api Kartini | Google Drive dump | Indonesian women's magazine archive |
-| Koalisi Seni | `https://koalisiseni.or.id/advokasi/penelitian/` | Research reports and publications (Google Drive PDFs) |
-| SEA Anarchist Library | `https://sea.theanarchistlibrary.org/category/language/bahasa-indonesia` | Southeast Asian Anarchist Library — Bahasa Indonesia texts (paginated listing, EPUB/PDF) |
-| Arsip Bawah Tanah | `https://archive.org/details/@arsip_bawah_tanah` | archive.org user account — Indonesian anarchist/leftist texts (170 items; official `internetarchive` lib listing by uploader email) |
+Every site below has scraped output in `output/`. "Tracked scraper" means the script is in this repository; rows marked "not tracked" were run from ad-hoc scripts that are not committed yet.
 
-- `scrape_langka_logos.py` — Langka Logos API scraper
-- `scrape_perempuan.py` — Ensiklopedia Perempuan scraper
-- `scrape_nonviolent_conflict.py` — Indonesian ICNC Resource Library scraper
-- `scrape_masasilam.py` — MasasilaM scraper
-- `scrape_kabe.py` — Kacabenggala scraper
-- `scrape_kemendikdasmen.py` — Kemendikdasmen scraper
-- `scrape_archipelago_aaa.py` — Archipelago AAA scraper
-- `scrape_pustaka_merdeka_sopi.py` — Pustaka Merdeka Sopi archive.org account scraper
-- `scrape_kartini_drive.py` — Api Kartini Google Drive scraper
-- `scrape_pustaka_agraria.py` — Pustaka Agraria Blogger scraper
-- `scrape_koalisiseni.py` — Koalisi Seni research and publications scraper
-- `scrape_sea_anarchist_library.py` — SEA Anarchist Library Bahasa Indonesia scraper (EPUB preferred)
-- `scrape_arsip_bawah_tanah.py` — archive.org user-account scraper (internetarchive lib, MD5-verified downloads)
-- `verify_pdf_metadata.py` — Verify embedded PDF metadata
+### Scraped with a tracked scraper
+
+| Source | Host | Scraper(s) | Output |
+|--------|------|------------|--------|
+| Langka Logos | `langka.logosid.app` (the JSON API used by `scrape_langka_logos.py` now returns 404; the live catalogue is read through sitemap item pages) | `scrape_langka_logos.py`, `scrape_langka_colonial.py`, `scrape_langka_gerwani.py`, `scrape_langka_similar.py`, `output/langka_catalogue/sweep_parallel.py` | `langka_*`, `langka_catalogue/` |
+| Ensiklopedia Perempuan | `perempuan.logosid.app` | `scrape_perempuan.py` | `perempuan/` |
+| Papua documents (Logos) | `papua.logosid.app` | `scrape_papua_docs.py` | `papua_logosid/` |
+| Logos 1998 | `1998.logosid.app` | `scrape_logosid_1998.py` | `logosid_1998/` |
+| International Center on Nonviolent Conflict | `www.nonviolent-conflict.org` | `scrape_nonviolent_conflict.py` | `nonviolent_conflict/` |
+| MasasilaM | `masasilam.com` | `scrape_masasilam.py` | `masasilam/` |
+| Kacabenggala | `kabe.drepram.com` | `scrape_kabe.py` | `kabe/` |
+| Kemendikdasmen repository | `repositori.kemendikdasmen.go.id` | `scrape_kemendikdasmen.py` | `kemendikdasmen/` (metadata) |
+| Archipelago Anti-Authoritarian Archive | `archive.org` (`@archipelago-anti-authoritarian-archive`) | `scrape_archipelago_aaa.py` | `archipelago-aaa/` |
+| Arsip Bawah Tanah | `archive.org` (`@arsip_bawah_tanah`) | `scrape_arsip_bawah_tanah.py` | `arsip_bawah_tanah/` |
+| Bebaskan Buku | `archive.org` (`@bebaskanbuku`) | `scrape_bebaskanbuku.py` | `bebaskanbuku/` |
+| Bajak Archive & Library | `archive.org` (`@bajak_archive_library`) | `scrape_bajak_archive_library.py` | `bajak-archive-library/` |
+| Pustaka Merdeka Sopi | `archive.org` (`@pustaka_merdeka_sopi`) | `scrape_pustaka_merdeka_sopi.py` | `pustaka-merdeka-sopi/` |
+| C2O Library | `archive.org` (`@c2olibrary`) | `scrape_c2olibrary.py` | `c2olibrary/` |
+| Hyphen— | `archive.org` (`@hyphen_hyphenation`) | `scrape_hyphen_hyphenation.py` | `hyphen_hyphenation/` |
+| Sedane (archive.org) | `archive.org` (`@sedane`) | `scrape_sedane.py` | `sedane/` |
+| Majalah Sedane | `majalahsedane.org` | `scrape_majalah_sedane.py` | `majalah_sedane/` |
+| Api Kartini | Google Drive | `scrape_kartini_drive.py` | `api_kartini*/` |
+| Pustaka Agraria | `www.pustakaagraria.or.id` | `scrape_pustaka_agraria.py`, `scrape_pustaka_agraria_v2.py` | `pustaka_agraria_v2/` |
+| Koalisi Seni | `koalisiseni.or.id` | `scrape_koalisiseni.py` | `koalisiseni/` |
+| SEA Anarchist Library | `sea.theanarchistlibrary.org` | `scrape_sea_anarchist_library.py` | `anarchist_*/` |
+| Anarchist Library (Indonesian) | `id.anarchistlibraries.net` | `scrape_anarchist_latest.py` | `anarchist_latest*/`, `anarchist_id_new/` |
+| Khastara Perpusnas | `khastara.perpusnas.go.id` | `scrape_khastara_monograf.py` | `khastara_monograf/`, `khastara_manuskrip/`, `khastara_terbitan_berkala/` |
+| Komnas Perempuan (reports) | `komnasperempuan.go.id` | `scrape_komnas_perempuan.py` | `komnas_perempuan/` |
+| Komnas Perempuan library | `perpustakaan.komnasperempuan.go.id` | `scrape_komnas_perempuan_lib.py`, `scrape_komnas_perempuan_lib_detail.py` | `komnas_perempuan_lib/` |
+| ELSAM library | `perpustakaan.elsam.or.id` | `scrape_elsam.py` | `elsam/`, `elsam_author/` |
+| LPEM FEB UI Economic Outlook | `lpem.org` | `scrape_lpem_eo.py` | `lpem_economic_outlook/` |
+| LPM Kavling 10 | `lpmkavling10.com` | `scrape_lpmkavling10*.py` | `lpmkavling10/` |
+| YPKP 1965 | `ypkp1965.org` | `scrape_ypkp1965.py` | `ypkp_1965/` |
+| 19651966 Perpustakaan Online | `19651966perpustakaanonline.wordpress.com` | `scrape_19651966perpustakaanonline.py` | `19651966perpustakaanonline/` |
+| Kaoem Telapak | `kaoemtelapak.org` | `scrape_kaoemtelapak.py` | `kaoemtelapak_publications/` |
+| OnnoWiki | `onnocenter.or.id` | `scrape_onnocenter.py` | `onnocenter/` |
+| Koleksi Zine | `koleksizine.blogspot.com` | `scrape_koleksizine.py` | `koleksizine/` |
+| Tengku Puteh | `tengkuputeh.com` | `scrape_tengkuputeh.py` | `tengkuputeh/` |
+| Antinomi | `antinomi.org` | `scrape_antinomi.py` | `antinomi/` |
+| ICW Laporan Akhir Tahun | `antikorupsi.org` | `scrape_antikorupsi_laporan.py` | `antikorupsi_laporan_akhir_tahun/` |
+| Bambang Khusen | `bambangkhusenalmarie.wordpress.com` | `scrape_bambangkhusen.py` | `bambangkhusen/` |
+| Marxists.org Indonesia | `www.marxists.org` | `scrape_marxists_indones.py` | `marxists_indones/`, `marxists_id/`, `marxists_gaps/` |
+| Wikisource Indonesia (periodicals) | `id.wikisource.org` | `scrape_wikisource_periodicals.py` | `wikisource_indeks_terbitan_berkala/` |
+| Gallica (BnF) | `gallica.bnf.fr` | `scrape_gallica_iiif.py`, `scrape_gallica_browser.py` | `logosid_1998/gallica/` |
+| QiArchive | `qiarchive.org` | `scrape_qiarchive.py` | `qiarchive/` (metadata only so far) |
+| Pussinbed | `pussinbed.com` | `scrape_pussinbed.py` | `pussinbed/` (metadata only so far) |
+| Gerwani articles | `tribunal1965.org`, `chariotjournal.wordpress.com` | `build_gerwani_artikel.py` | `gerwani_artikel/` |
+| MPN SIDAK OCR pages | `mpn.komdigi.go.id` | `scrape_mpn_gerwani_allowed.py` | (within `langka_gerwani/`) |
+
+### Scraped, but the scraper is not tracked in this repository
+
+| Source | Host | Output |
+|--------|------|--------|
+| Komnas HAM | `www.komnasham.go.id` | `komnas_ham/`, `komnas_ham_pub/` |
+| WALHI | `www.walhi.or.id` | `walhi/` |
+| ICEL | `icel.or.id` | `icel/` |
+| JATAM | `jatam.org` | `jatam/` |
+| Sokong | `sokongpublish.com` | `sokong/` |
+| NSArchive (National Security Archive) | `nsarchive2.gwu.edu` | `nsarchive_nsaebb128/` |
+| OAPEN | `library.oapen.org` | `oapen_118125/`, `oapen_118572/` |
+| Sneevliet archive | `uvaerfgoed.nl` | `sneevliet/` |
+| ISSI (Scribd) | `scribd.com` | `issi_scribd/` |
+| Delpher / KB Netherlands | `resolver.kb.nl`, `delpher.nl` | `langka_kb/` |
+| 1965 Perpustakaan drive links | `19651966perpustakaanonline.wordpress.com` | `perpus65_drive_links/` |
+| Taringpadi, Tashwirul, Kurawal, Anarsip, Seas Onimaru, IAL | source host not recorded in the output files; to be confirmed | `taringpadi/`, `tashwirul/`, `kurawal/`, `anarsip/`, `seas_onimaru/`, `ial_new/` |
+| Perpustaxaan | Google Drive links in output (`drive.google.com`) | `perpustaxaan/` |
+
+Sources dropped from the repository: KontraS and Pustaka Budaya scrapers (commit `7a3aadb`).
 
 ## Requirements
 
