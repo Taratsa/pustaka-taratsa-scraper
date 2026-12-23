@@ -10,7 +10,7 @@ Every site below has scraped output in `output/`. "Tracked scraper" means the sc
 
 | Source | Host | Scraper(s) | Output |
 |--------|------|------------|--------|
-| Langka Logos | `langka.logosid.app` (the JSON API used by `scrape_langka_logos.py` now returns 404; the live catalogue is read through sitemap item pages) | `scrape_langka_logos.py`, `scrape_langka_colonial.py`, `scrape_langka_gerwani.py`, `scrape_langka_similar.py`, `output/langka_catalogue/sweep_parallel.py` | `langka_*`, `langka_catalogue/` |
+| Langka Logos | `langka.logosid.app` (the JSON API used by `scrape_langka_logos.py` now returns 404; the live catalogue is read through sitemap item pages) | `scrape_langka_logos.py`, `scrape_langka_colonial.py`, `scrape_langka_gerwani.py`, `scrape_langka_similar.py`, `scrape_langka_reader.py`, `output/langka_catalogue/sweep_parallel.py` | `langka_*`, `langka_catalogue/` |
 | Ensiklopedia Perempuan | `perempuan.logosid.app` | `scrape_perempuan.py` | `perempuan/` |
 | Papua documents (Logos) | `papua.logosid.app` | `scrape_papua_docs.py` | `papua_logosid/` |
 | Logos 1998 | `1998.logosid.app` | `scrape_logosid_1998.py` | `logosid_1998/` |
@@ -235,6 +235,29 @@ This writes:
 Optional:
 - `--pdf-metadata-backup` to create `.bak` before rewriting
 - `--pdf-metadata-limit N` to test on only the first N PDFs
+
+### Scan PDFs through the browser reader
+
+Scans on Langka item pages (`/i/<ID>/baca`) come from the site's own range
+reader: `GET /i/<ID>/pdf` with `Range` and `x-ls-reader: 1` headers from a
+same-origin page. Direct clients get 403 `Akses otomatis tidak diizinkan`, and
+the route returns 416 without the reader header. `scrape_langka_reader.py`
+drives logged-in Chrome over the DevTools Protocol, opens the item's `/baca`
+reader page and reassembles the 512 KiB ranges into
+`output/langka_logos/docs/<ID>.pdf` (resumable from `.part`, `--force` to
+replace). Opening `/baca` uses one of the account's daily PDF reads.
+
+```bash
+# Chrome started with --remote-debugging-port=9222, or an omp browser-relay port
+uv run python scrape_langka_reader.py LGK-28200 --cdp-url http://127.0.0.1:53943
+
+# Accepts full /i/<ID>/baca URLs; --out-dir overrides the docs directory
+uv run python scrape_langka_reader.py 'https://langka.logosid.app/i/LGK-28200/baca' \
+  --out-dir ~/Downloads
+```
+
+Requires `websocket-client` and a Chrome tab session that is logged in to
+`langka.logosid.app`.
 
 ## MasasilaM (`masasilam.com`)
 
